@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Inland Empire",
+    "description": "A read-only main page for the DSH workflow collaboration architecture with three views: A layered panorama, B collaboration network with sheets, and C pure role network. Hand-drawn in React/SVG; the skeleton is bundled and live sources are read only at runtime."
+  },
+  "panel": "Inland Empire"
+}

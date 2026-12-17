@@ -1,0 +1,2606 @@
+{
+  "layers": [
+    {
+      "id": "base",
+      "name": "底座与治理",
+      "desc": "全局与工作区 AGENTS.md、机制说明、说明索引",
+      "y": 18,
+      "h": 108
+    },
+    {
+      "id": "route",
+      "name": "工作线与路由",
+      "desc": "工作线枚举、模型路由表、routes.json、受控路线操作单",
+      "y": 138,
+      "h": 108
+    },
+    {
+      "id": "roles",
+      "name": "角色与附属",
+      "desc": "用户、三张卡小助理、三名附属（由链路推出的附属清单）",
+      "y": 258,
+      "h": 124
+    },
+    {
+      "id": "cards",
+      "name": "剧本 · 卡与工序卡",
+      "desc": "小助理卡与四张工序卡；每站的中间节点写在卡里",
+      "y": 394,
+      "h": 112
+    },
+    {
+      "id": "exec",
+      "name": "执行与外部路线",
+      "desc": "DSH 工具委派通道、技能库、佩斯利公园受控外部路线",
+      "y": 518,
+      "h": 118
+    },
+    {
+      "id": "product",
+      "name": "回写产物",
+      "desc": "交接件、TODO、工作台、审核账本、回执与读数、报告",
+      "y": 648,
+      "h": 132
+    }
+  ],
+  "groups": {
+    "govern": {
+      "name": "治理与路由",
+      "ids": [
+        "gAg",
+        "wAg",
+        "mech",
+        "index",
+        "lines",
+        "routing",
+        "routesjson",
+        "sop"
+      ],
+      "color": "#64748b"
+    },
+    "cards": {
+      "name": "卡与工序卡",
+      "ids": [
+        "cards",
+        "q_card",
+        "qn_card",
+        "sd_card",
+        "dr_card"
+      ],
+      "color": "#7c3aed"
+    },
+    "roles": {
+      "name": "角色与附属",
+      "ids": [
+        "user",
+        "butler",
+        "reviewer",
+        "analyst",
+        "executor",
+        "writer",
+        "editor"
+      ],
+      "color": "#1d4ed8"
+    },
+    "exec": {
+      "name": "执行与外部路线",
+      "ids": [
+        "dispatch",
+        "skills",
+        "paisley"
+      ],
+      "color": "#0369a1"
+    },
+    "product": {
+      "name": "回写产物",
+      "ids": [
+        "handoff",
+        "todo",
+        "workbench",
+        "ledger",
+        "receipts",
+        "report"
+      ],
+      "color": "#15803d"
+    }
+  },
+  "nodes": {
+    "user": {
+      "label": "用户",
+      "full": "用户（拍板与授权方）",
+      "kind": "role",
+      "layer": "roles",
+      "one": "拍板、签字、下令与开会话的人；各阶段人工中间节点的签字方。",
+      "snap": [
+        {
+          "k": "身份与硬线",
+          "v": "业务口径与对外契约由用户拍板；验收结论由人签认。",
+          "s": "C:\\Agent\\UR\\小助理面板改造\\AGENTS.md · 硬线"
+        },
+        {
+          "k": "直接开会话",
+          "v": "用户直接开会话：管家小助理、审核员小助理、数据分析小助理。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L17、L36、L55"
+        },
+        {
+          "k": "授权粒度",
+          "v": "用户点名「走路径 A」视为一次性授权正常 P→E→R 各 1 轮；不含异常回退与同错连败续跑。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L23"
+        },
+        {
+          "k": "手动技能",
+          "v": "手动技能由用户点名加载：以文本写出名字则直接读 SKILL.md，不调 skill 工具。",
+          "s": "~/.agents/AGENTS.md · 手动技能节"
+        },
+        {
+          "k": "会话默认模型",
+          "v": "agent-default-model 现用值 three-seven/deepseek-v4.1-flash，reasoningEffort high。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L42"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md「裁决」「派活与外审」"
+        },
+        {
+          "cat": "card",
+          "t": "四张工序卡各阶段中间节点（人签字 / 人确认 / 人点名放行）"
+        },
+        {
+          "cat": "index",
+          "t": "佩斯利公园_受控路线操作单.md 第一节「口径与授权粒度」"
+        },
+        {
+          "cat": "tool",
+          "t": "派工与验收口径_20261209.md 第四节「签字人」"
+        }
+      ]
+    },
+    "butler": {
+      "label": "管家小助理",
+      "full": "管家小助理（root）",
+      "kind": "role",
+      "layer": "roles",
+      "one": "根目录调度与协调者：读交接件 → 判工作线或轻对话 → 取工序卡执行并验收 → 回写交接件与工作台。",
+      "snap": [
+        {
+          "k": "代号",
+          "v": "root",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L12"
+        },
+        {
+          "k": "预设",
+          "v": "butler（工作区内修改，管家）",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L13"
+        },
+        {
+          "k": "角色",
+          "v": "调度与协调 · 按工作目录声明的工作线切换",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L14"
+        },
+        {
+          "k": "模式",
+          "v": "读交接件 → 判定工作线或轻对话 → 取工序卡执行并验收 → 回写交接件与工作台",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L15"
+        },
+        {
+          "k": "派谁 / 由谁派",
+          "v": "派谁：用户当场指定来源、模型与档位，未指定按模型路由表兜底行；由谁派：用户直接开会话。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L16-17"
+        },
+        {
+          "k": "边界",
+          "v": "根目录只改 DSH 侧，不碰研究正文（按内容判）；轻对话只读不写，要动文件先问工作线；非根未声明工作线、越线、外部送审及不可逆写操作先停下问用户。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L18"
+        },
+        {
+          "k": "工具",
+          "v": "shell、文件、检索、网页、技能、todo、jobs、插件、子 agent、present",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L19"
+        },
+        {
+          "k": "来源",
+          "v": "预设 butler · 细则见根 AGENTS.md · 工作线枚举 / 派工与验收口径",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L20"
+        },
+        {
+          "k": "规则 · 开工顺序",
+          "v": "开工先读最新 _handoff_*.md，再读 _工作台TODO.md 第一节与 AGENTS.md 默认范围，最后看 工作台.md。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L21"
+        },
+        {
+          "k": "规则 · 派活",
+          "v": "一次最多派两个互不冲突的子代理；第二个不同任务须经用户审批，审批由用户手动声明发起。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L25"
+        },
+        {
+          "k": "规则 · 生效时机",
+          "v": "改工作台页面与插件注册要重启应用才生效，刷新页面不算；prose-core 扫描规则随文件更新，交付门卫判词与写盘代码、预设改动要重启才换。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L27"
+        },
+        {
+          "k": "规则 · 中间节点",
+          "v": "汇报里自称「管家小助理」；停下等人拍板的地方叫「中间节点」。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L28"
+        },
+        {
+          "k": "模型 · 档位（会话头徽章）",
+          "v": "未知",
+          "st": "missing",
+          "note": "来自宿主 /workbench/session-model，不是小助理卡字段，读不到写「未知」。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L7"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "C:\\Agent\\UR\\AGENTS.md（默认范围、工作链条、索引节、待办与开工）"
+        },
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md（说话方式、裁决、派活与外审、收尾、交付纪律）"
+        },
+        {
+          "cat": "card",
+          "t": "小助理卡.md 管家卡（L11-28）；工序卡_技能工程_20261209.md 第 5 行分流门槛；按工作线取用的其余三张工序卡"
+        },
+        {
+          "cat": "index",
+          "t": "模型路由表.md、工作线枚举_20261210.md、_工作台\\说明\\_INDEX.md、派工与验收口径_20261209.md"
+        },
+        {
+          "cat": "tool",
+          "t": "预设 butler；C:\\Agent\\_tools\\workbench-panel；交接件命名 _handoff_YYYYMMDD[a-z]{0,2}.md；_工作台\\脚本\\agy_compact_report.py"
+        }
+      ]
+    },
+    "reviewer": {
+      "label": "审核员小助理",
+      "full": "审核员小助理（reviewer）",
+      "kind": "role",
+      "layer": "roles",
+      "one": "项目监督者与规划者：读项目 → 派执行者或写手 → 审文件 → 出修改单；只出修改单，不写正文。",
+      "snap": [
+        {
+          "k": "代号 / 预设",
+          "v": "reviewer / reviewer",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L31-32"
+        },
+        {
+          "k": "角色",
+          "v": "项目监督者与规划者",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L33"
+        },
+        {
+          "k": "模式",
+          "v": "读项目 → 派执行者或写手 → 审文件 → 出修改单",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L34"
+        },
+        {
+          "k": "派谁",
+          "v": "执行小助理（subagent / subagent_deep）、报告写手小助理（writer）、编辑小助理（editor）；路由见模型路由表。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L35"
+        },
+        {
+          "k": "由谁派",
+          "v": "用户直接开会话",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L36"
+        },
+        {
+          "k": "边界",
+          "v": "无 shell；不代改执行者文件；antigravity 须用户点名且不得借 execute 越界；与分析师只走文件交接并双签。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L37"
+        },
+        {
+          "k": "工具",
+          "v": "文件、检索、网页、技能、todo、子 agent、写手工具、编辑工具、check_prose、antigravity（外审直连）、present",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L38"
+        },
+        {
+          "k": "规则 · 开工顺序",
+          "v": "先读最新交接件、项目 CURRENT_STATE.md、AGENTS.md 与 _reviewer_ledger.md，再直接读 ~/.agents/skills/reviewer/SKILL.md（手动技能，不调 skill 工具）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L40"
+        },
+        {
+          "k": "规则 · 交稿门检",
+          "v": "交稿前过两道门检：check_prose 与 editor；报告正文再按 报告门检_20261026.md 过共核与节型槽。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L43"
+        },
+        {
+          "k": "规则 · 只出修改单",
+          "v": "只出修改单，不写正文，不替执行小助理改文件。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L44"
+        },
+        {
+          "k": "规则 · 子代理路由",
+          "v": "检索、核实、搜集先派 subagent；来源、模型与档位按模型路由表，未点名走兜底行，不临时改。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L45"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md 交付纪律（红线闸、体检单、豁免三段式）"
+        },
+        {
+          "cat": "card",
+          "t": "小助理卡.md 审核员卡（L30-47）；审核员小助理.md；报告门检_20261026.md；四张工序卡"
+        },
+        {
+          "cat": "index",
+          "t": "模型路由表.md；_工作台\\说明\\_INDEX.md；项目 CURRENT_STATE.md、_reviewer_ledger.md、AGENTS.md"
+        },
+        {
+          "cat": "tool",
+          "t": "预设 reviewer；writer / editor 工具；C:\\Agent\\_tools\\reviewer-preset\\prose-check.js；C:\\Agent\\_tools\\prose-core\\index.js；~/.agents/skills/reviewer/SKILL.md"
+        }
+      ]
+    },
+    "analyst": {
+      "label": "数据分析小助理",
+      "full": "数据分析小助理（analyst）",
+      "kind": "role",
+      "layer": "roles",
+      "one": "定量清洗与分析：只交脚本、日志、表、图与读数清单，不写正文；与审核员走文件交接并双签。",
+      "snap": [
+        {
+          "k": "代号 / 预设",
+          "v": "analyst / analyst",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L50-51"
+        },
+        {
+          "k": "角色",
+          "v": "定量清洗与分析",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L52"
+        },
+        {
+          "k": "模式",
+          "v": "读项目 → 报形态 → 清洗双签 → 中间节点数据视图 → 跑脚本交读数",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L53"
+        },
+        {
+          "k": "派谁 / 由谁派",
+          "v": "派谁：无；由谁派：用户直接开会话，与审核员走文件交接，不是子会话。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L54-55"
+        },
+        {
+          "k": "边界",
+          "v": "没有浏览器与子 agent；只交脚本、日志、表、图与读数清单，不写正文。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L56"
+        },
+        {
+          "k": "工具",
+          "v": "shell、文件、检索、技能、todo、present",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L57"
+        },
+        {
+          "k": "规则 · 清洗双签",
+          "v": "先报数据形态，不直接清洗；清洗方案要用户与审核员双方放行。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L59"
+        },
+        {
+          "k": "规则 · 工具限制",
+          "v": "只用 R 或 Python，不用 SPSS；原始导出只读，分析文件另存。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L60"
+        },
+        {
+          "k": "规则 · 读数",
+          "v": "每个读数带样本量、分母与缺失数，比例配误差范围（ME）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L61"
+        },
+        {
+          "k": "规则 · 中间节点",
+          "v": "每个中间节点先出数据视图，等用户与审核员放行再进下一个。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L62"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "小助理卡.md 分析卡（L49-63）；数据分析小助理.md 第 23、28 行（清洗双签唯一源）"
+        },
+        {
+          "cat": "card",
+          "t": "工序卡_定量_20261209.md 阶段二至六；工序卡_桌面研究_20261209.md"
+        },
+        {
+          "cat": "index",
+          "t": "机制说明_20261210.md「规则、唯一源与强制载体」表：清洗双签由人工承担"
+        },
+        {
+          "cat": "tool",
+          "t": "预设 analyst；技能 hermit-purple / dataset-cleaner / regression / quant-segment-comparator；present 卡片；check_report_style.py"
+        }
+      ]
+    },
+    "executor": {
+      "label": "执行小助理",
+      "full": "执行小助理（executor · 附属）",
+      "kind": "aux",
+      "layer": "roles",
+      "one": "工程执行者：读任务书 → 改代码 → 跑测试 → 交回执；只按任务书做，只动点名的文件。",
+      "snap": [
+        {
+          "k": "代号",
+          "v": "executor",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L100"
+        },
+        {
+          "k": "预设",
+          "v": "随派活方：审核员派的是 standard 预设；管家派的是管家自己的预设",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L101"
+        },
+        {
+          "k": "角色 / 模式",
+          "v": "工程执行者 / 读任务书 → 改代码 → 跑测试 → 交回执",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L102-103"
+        },
+        {
+          "k": "由谁派",
+          "v": "管家或审核员用 subagent 派，不单独开会话",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L105"
+        },
+        {
+          "k": "边界",
+          "v": "只按任务书做，只动点名的文件；不碰凭据与 profile，不写正文。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L106"
+        },
+        {
+          "k": "工具",
+          "v": "shell、文件、网页、测试",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L107"
+        },
+        {
+          "k": "规则 · 改动与回执",
+          "v": "先读文件再改；改完跑测试，贴命令与输出，失败照实报；交文件清单、改动点、测试记录与未决项；交回自述只当线索。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L109-110"
+        },
+        {
+          "k": "规则 · 路由",
+          "v": "管家派活时来源与档位按模型路由表，不写死；审核员侧 subagent/subagent_deep 现行继承父会话。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L111；C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L55-56"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "card",
+          "t": "小助理卡.md 执行小助理（L99-111）；工序卡_技能工程_20261209.md 阶段二施工；工序卡_桌面研究_20261209.md 阶段二外部取证"
+        },
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md 安全（防复发三条：Set-StrictMode、避开自动变量、删除前校验路径）"
+        },
+        {
+          "cat": "index",
+          "t": "模型路由表.md「标记与默认」审核员机械子代理 / 判断子代理两行（L55-56）"
+        },
+        {
+          "cat": "tool",
+          "t": "subagent / subagent_deep；standard 卡；管家预设；paisley 施工槽 codex_worker.py / b_execute.py"
+        }
+      ]
+    },
+    "writer": {
+      "label": "报告写手小助理",
+      "full": "报告写手小助理（writer · 附属）",
+      "kind": "aux",
+      "layer": "roles",
+      "one": "只写正文的作者：读派工单 → 写一节 → 宿主跑门检 → 交三行读数回执；不改判断、不补数据。",
+      "snap": [
+        {
+          "k": "代号 / 预设",
+          "v": "writer / writer",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L70-71"
+        },
+        {
+          "k": "角色 / 模式",
+          "v": "只写正文的作者 / 读派工单 → 写一节 → 宿主跑门检 → 交三行读数回执",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L72-73"
+        },
+        {
+          "k": "由谁派",
+          "v": "审核员用 writer 工具派，一次一节；面板不再给写手入口（2026-12-11 撤下头钮与开会话入口）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L75"
+        },
+        {
+          "k": "边界",
+          "v": "没有 shell、网页与子 agent；只写正文，不改判断、不补数据。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L76"
+        },
+        {
+          "k": "工具 / 来源",
+          "v": "工具：文件、检索、技能；来源：预设 writer · 报告正文写法_20261021.md",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L77-78"
+        },
+        {
+          "k": "规则 · 派工单十栏",
+          "v": "位置、读者、研究问题、已定案的判断、材料与引语、必写项、字数、验收、节型、项目路径；缺了直说缺，不估。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L79"
+        },
+        {
+          "k": "规则 · 数字与回执",
+          "v": "数字照抄派工单，一句最多挂一组数；交稿附三行读数回执，必写读数一条不能少。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L81-82"
+        },
+        {
+          "k": "规则 · 预设版本",
+          "v": "当前写手预设是 0.6.11，具体行为以预设代码为准，不另记版本号；必写核对只报不判。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L84"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "card",
+          "t": "小助理卡.md 报告写手（L69-84）；工序卡_定性 L14-16 阶段四；工序卡_定量 L17-19 阶段五"
+        },
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md「手动技能」与交付纪律；报告正文写法_20261021.md"
+        },
+        {
+          "cat": "index",
+          "t": "模型路由表.md「报告写手」行（L60）；报告门检_20261026.md；报告体例脚本 check_report_style.py"
+        },
+        {
+          "cat": "tool",
+          "t": "预设 writer（0.6.11）；技能 heavens-door / gold-experience-requiem / echoes-act2；writer-preset 的 runGate"
+        }
+      ]
+    },
+    "editor": {
+      "label": "编辑小助理",
+      "full": "编辑小助理（editor · 附属）",
+      "kind": "aux",
+      "layer": "roles",
+      "one": "只挑词的子代理：审核员交稿前 → 读稿 → 逐条列词 → 不改稿；给行号与原因，不评内容、不总结。",
+      "snap": [
+        {
+          "k": "代号 / 预设",
+          "v": "editor / standard（子代理）",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L87-88"
+        },
+        {
+          "k": "角色 / 模式",
+          "v": "只挑词的子代理 / 审核员交稿前 → 读稿 → 逐条列词 → 不改稿",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L89-90"
+        },
+        {
+          "k": "由谁派",
+          "v": "审核员的 editor 工具，不单独开会话",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L91"
+        },
+        {
+          "k": "边界",
+          "v": "只列不像日常用语的词与短语，给行号与原因；不评内容、不改稿、不总结。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L92"
+        },
+        {
+          "k": "工具",
+          "v": "文件",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L93"
+        },
+        {
+          "k": "规则 · 判断标准",
+          "v": "一个没读过这个项目的中文读者会不会停下来想。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L96"
+        },
+        {
+          "k": "规则 · 路由",
+          "v": "来源、模型与档位按模型路由表，由工具调用判断；现行行写「随所属预设（standard 卡，low）」。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L97；C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L61"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "card",
+          "t": "小助理卡.md 编辑小助理（L86-97）"
+        },
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md 交付纪律（交稿前两道门检：check_prose 与 editor）"
+        },
+        {
+          "cat": "index",
+          "t": "模型路由表.md「编辑小助理」行（L61）；机制说明_20261210.md 强制载体表（base.tsv 禁词与退出码）"
+        },
+        {
+          "cat": "tool",
+          "t": "审核员预设 · editor 工具；C:\\Agent\\_tools\\reviewer-preset\\prose-check.js；standard 卡；~/.agents/skills/gold-experience-requiem/references/base.tsv"
+        }
+      ]
+    },
+    "paisley": {
+      "label": "佩斯利公园外部路线",
+      "full": "佩斯利公园：受控外部路线（路线 A，P → E → R）",
+      "kind": "external",
+      "layer": "exec",
+      "one": "受控规划／执行／复核的外部 CLI 路线：P/R 槽 Antigravity Neon、E 槽 Codex CLI，由 DSH 脚本调用并经硬闸与人工门。",
+      "snap": [
+        {
+          "k": "default_route / enabled_routes",
+          "v": "default_route = A；enabled_routes = [A, legacy]；B 未列入、保持禁用；task_overrides = {}。",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L2-7"
+        },
+        {
+          "k": "emergency_stop",
+          "v": "false（routes.json 运行开关）。",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L8"
+        },
+        {
+          "k": "放行口径",
+          "v": "enabled_routes 是唯一放行开关，task_overrides 只能选择已启用路线、不得绕过；槽位与档位定义唯一源在 policy.py。",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L9"
+        },
+        {
+          "k": "P / R 槽（规划、复核）",
+          "v": "antigravity_review.py → Antigravity neon；日常 high，深水档 xhigh 须 DSH 派发前确认并带 --confirm-deep；传 --route B 被拒退 2。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L54-62、L114-120；C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L58"
+        },
+        {
+          "k": "E 槽（执行）",
+          "v": "codex_worker.py → Codex CLI gpt-6.3-astra；档位按用途由 policy.py 唯一版本化解析（plan high/深档 high，execute low/深档 medium，review low/深档 high）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L88-96；C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L44、L59"
+        },
+        {
+          "k": "状态机",
+          "v": "task_fsm.py：add 后 READY rev1；advance RUNNING rev2；VERIFYING rev3；DONE rev4；check 四项应为 0。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L78-82、L106-110、L139-143"
+        },
+        {
+          "k": "启动前硬闸",
+          "v": "routes.json 缺失/不合法、emergency_stop=true、--route 不在 enabled_routes 均退 2 且 0 次外部调用；直接绕过脚本敲底层 CLI 仍靠操作单与人工门兜底。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\机制说明_20261210.md · L58"
+        },
+        {
+          "k": "中间节点（两级必停）",
+          "v": "P 回执到达后；出现 EXEC_BLOCKED、证据门拒收、需回退、同错第 2 次、R 判 changes_required、EXECUTION_UNKNOWN；禁止同回合私自回滚连跑。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L27-31"
+        },
+        {
+          "k": "policy.py 现行版本号",
+          "v": "待核 · 降级指针",
+          "st": "degraded",
+          "note": "本原型快照未读取 _工作台脚本paisleypolicy.py；现行版本以该文件 --print 首行为准（根 AGENTS.md L105 记为 1.1.0）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L6、L44"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "佩斯利公园_受控路线操作单.md；佩斯利公园_路由与恢复.md；paisley-park_20261110.md 第十八、十九节"
+        },
+        {
+          "cat": "card",
+          "t": "工序卡_技能工程_20261209.md（路线 A/B 槽位步骤服从本卡人工门与「同一门检连败两轮即停」）"
+        },
+        {
+          "cat": "index",
+          "t": "模型路由表.md 外审规划/审核与外审执行两行（L58-59）；工作线枚举 task_fsm scope 映射（L25-34）；根 AGENTS.md L105"
+        },
+        {
+          "cat": "tool",
+          "t": "routes.json；policy.py；antigravity_review.py；codex_worker.py；b_execute.py；task_fsm.py；paisley\\evidence.py、contracts.py、adapters；_工作台\\状态机_任务表.md；_工作台\\外审\\20261215_路径A实践与框架耦合_Neon\\结构决定单_佩斯利与DSH耦合_20261215.md"
+        }
+      ]
+    },
+    "dispatch": {
+      "label": "DSH 工具委派",
+      "full": "DSH 工具委派通道（subagent / subagent_deep / writer 工具 / editor 工具）",
+      "kind": "exec",
+      "layer": "exec",
+      "one": "宿主侧把活派给附属小助理的通道：每次委派读取官方「插件 → 子智能体」设置页当前值。",
+      "snap": [
+        {
+          "k": "委派生效时机",
+          "v": "官方「插件 → 子智能体」设置页是宿主级主入口：一处保存同时写 subagent-model-selection-settings（enabled、allowedModels、defaultModel）与 subagent（maxDepth、maxActiveSubagents）；每次委派读取当前值，下一次委派生效，不需重启。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L40"
+        },
+        {
+          "k": "兜底（未点名）",
+          "v": "子代理继承父会话的来源、模型与档位：provider、model、reasoning_effort 三样全不写；defaultModel 当前为空（与父 Agent 相同）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L38"
+        },
+        {
+          "k": "显式选路",
+          "v": "provider 与 model 必须同时写；reasoning_effort 只在同一次调用一起写才允许带；省略档位时用所选模型自己的默认档。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L39"
+        },
+        {
+          "k": "writer 工具",
+          "v": "审核员 → 报告写手小助理：writer 工具，writer 卡，一次一节；十栏派工单。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L119"
+        },
+        {
+          "k": "editor 工具",
+          "v": "审核员 → 编辑小助理：editor 工具，standard 卡；只挑词不改稿，不单开会话。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L120"
+        },
+        {
+          "k": "并发约束",
+          "v": "一次最多派两个互不冲突的子代理；第二个不同任务须经用户审批。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L25"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "模型路由表.md「兜底与实测」（L34-44）"
+        },
+        {
+          "cat": "card",
+          "t": "小助理卡.md「链路」L115-122、管家规则 L25；审核员卡与附属三件规则"
+        },
+        {
+          "cat": "index",
+          "t": "机制说明_20261210.md 强制载体表（DSH 内模型路由：运行期以官方设置页为强制载体）"
+        },
+        {
+          "cat": "tool",
+          "t": "官方「插件 → 子智能体」设置页；profile cordis.patch.yml（插件与预设配置，手改按超线办）；list_subagent_models"
+        }
+      ]
+    },
+    "skills": {
+      "label": "技能库",
+      "full": "技能库（~/.agents/skills/<名字>/SKILL.md）",
+      "kind": "exec",
+      "layer": "exec",
+      "one": "自动出现在目录里的技能与需用户点名的手动技能；技能内部步骤归自身，工序卡只管阶段完成条件。",
+      "snap": [
+        {
+          "k": "位置",
+          "v": "~/.agents/skills/<名字>/SKILL.md；用户以文本点名时直接读该文件与它引用的资源，不调 skill 工具。",
+          "s": "~/.agents/AGENTS.md · 指针 / 手动技能"
+        },
+        {
+          "k": "手动技能表",
+          "v": "mece-tool、adaptor、reviewer、gold-experience-requiem、wonder-of-u、shivers、matte；会话收尾走 d4c，压力测试走 grilling（自动出现）。",
+          "s": "~/.agents/AGENTS.md · 手动技能"
+        },
+        {
+          "k": "工作链条",
+          "v": "mece-tool → adaptor → echoes-act1 → echoes-act2 → md-to-research-xlsx；handout / jamais-vu；dataset-cleaner → hermit-purple → regression / quant-segment-comparator → paper-moon-king → 写手扩写；heavens-door / gold-experience-requiem；report-visuals / report-figures-traceable；reviewer；bohemian-rhapsody；shivers。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L67-73"
+        },
+        {
+          "k": "缺件现状",
+          "v": "六支缺件技能缓办到框架定型：echoes-act1、echoes-act2、gold-experience-requiem、jamais-vu、report-visuals、md-to-html；按卡走到对应那一步需手工顶上并注明「该步未用脚本」。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工作流改善说明_20261210.md · L55"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md「手动技能」表；根 AGENTS.md「工作链条」L65-73"
+        },
+        {
+          "cat": "card",
+          "t": "四张工序卡各阶段「产出」句里点名的技能（卡不重复技能正文）"
+        },
+        {
+          "cat": "index",
+          "t": "工作流改善说明_20261210.md（缺件现状与缓办口径）"
+        },
+        {
+          "cat": "tool",
+          "t": "~/.agents/skills/ 下各目录的 SKILL.md 与脚本；C:\\Agent\\_tools\\reviewer-preset、writer-preset、analyst-preset"
+        }
+      ]
+    },
+    "gAg": {
+      "label": "全局 AGENTS.md",
+      "full": "全局 AGENTS.md（~/.agents/AGENTS.md）",
+      "kind": "doc",
+      "layer": "base",
+      "one": "跨工作区通用：说话方式、裁决、派活与外审、手动技能、收尾、交付纪律、边界与环境。",
+      "snap": [
+        {
+          "k": "分层",
+          "v": "顶层管跨工作区通用的事；工作区、项目与任务的细节在各自 AGENTS.md。",
+          "s": "~/.agents/AGENTS.md · 分层"
+        },
+        {
+          "k": "交付纪律",
+          "v": "红线闸只看硬命中，一次列全量；豁免须用户点名写三段式「原因 | 日期 | 签认人」；对话回复不扫；报告正文另走体例校对。",
+          "s": "~/.agents/AGENTS.md · 交付纪律"
+        },
+        {
+          "k": "手动技能",
+          "v": "标了 disable-model-invocation 的技能目录里不出现，要用户说出名字才加载；用户以文本写出名字即视为点名。",
+          "s": "~/.agents/AGENTS.md · 手动技能"
+        },
+        {
+          "k": "派活与外审",
+          "v": "派活写全五栏（任务、产物、验收、停止条件、预算）；第二个不同任务的子代理须用户审批；外部审查由用户下令。",
+          "s": "~/.agents/AGENTS.md · 派活与外审"
+        },
+        {
+          "k": "安全",
+          "v": "默认权限档 workspace-write；脚本避开 $HOME/$PWD/$PID 一类自动变量名；删除前校验绝对路径落在白名单临时目录。",
+          "s": "~/.agents/AGENTS.md · 安全"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md；~/.agents/notes/数据与口径.md、notes/env-notes.md"
+        },
+        {
+          "cat": "card",
+          "t": "四张工序卡与各预设引用的交付纪律与门检口径（只留指针，不复述）"
+        },
+        {
+          "cat": "index",
+          "t": "机制说明_20261210.md「规则、唯一源与强制载体」表"
+        },
+        {
+          "cat": "tool",
+          "t": "C:\\Agent\\_tools\\prose-core\\index.js（SKIP_MARK 只认三段式）；delivery-guard；C:\\Agent\\_repo\\ur-governance\\sync.ps1"
+        }
+      ]
+    },
+    "wAg": {
+      "label": "工作区 AGENTS.md",
+      "full": "工作区 AGENTS.md（C:\\Agent\\UR\\AGENTS.md）",
+      "kind": "doc",
+      "layer": "base",
+      "one": "工作区根：目录、分层、索引、管家默认范围、工作链条与硬线；根目录不声明工作线首行、免跑初始化脚本。",
+      "snap": [
+        {
+          "k": "目录",
+          "v": "五个项目子目录、_工作台/、工作台.md；根目录只放治理文件与项目目录；DSH 侧材料进 _工作台/。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L12-24"
+        },
+        {
+          "k": "管家默认范围",
+          "v": "只管 DSH 侧：工作台插件源与界面、_工作台/ 说明与演示、技能与预设、交接件、工作台.md；用研内容不进默认范围；看板与账本留窄口子。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L51-57"
+        },
+        {
+          "k": "根目录借卡",
+          "v": "根目录不声明工作线首行、免跑初始化；改插件、脚本、预设配置、技能文件或治理规则超过技能工程卡第 5 行分流门槛时，按单借用那张卡，不另立第五档。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L59"
+        },
+        {
+          "k": "工作链条",
+          "v": "内容空间 mece-tool → 怎么问 adaptor → 英文本地化 echoes-act1 → 英文原话中译 echoes-act2 → Excel 交付 md-to-research-xlsx；打印件 handout，docx 报告 jamais-vu；定量侧 dataset-cleaner 起由数据分析小助理串起。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L65-67"
+        },
+        {
+          "k": "索引节",
+          "v": "全量现行说明汇总在 _工作台/说明/_INDEX.md；过高频路由 15 行；新说明用 build_docs_index.mjs --new，_INDEX.md 禁手改。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L32-49；L8"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "C:\\Agent\\UR\\AGENTS.md；只读镜像 C:\\Agent\\_repo\\ur-governance（收尾手动 sync.ps1）"
+        },
+        {
+          "cat": "card",
+          "t": "索引节与工作链条引用的各说明、操作单与技能"
+        },
+        {
+          "cat": "index",
+          "t": "_工作台\\说明\\_INDEX.md；_index_legacy.tsv（只减不增）"
+        },
+        {
+          "cat": "tool",
+          "t": "_工作台\\脚本\\build_docs_index.mjs；init_project.ps1；agy_compact_report.py；workbench-panel 插件"
+        }
+      ]
+    },
+    "mech": {
+      "label": "机制说明",
+      "full": "机制说明页（机制说明_20261210.md）",
+      "kind": "doc",
+      "layer": "base",
+      "one": "四条机制与「规则、唯一源与强制载体」表：哪条规则归哪一处源、现在真被什么脚本卡住。",
+      "snap": [
+        {
+          "k": "四条机制",
+          "v": "上下文预算；同层指令冲突；自我验证不对称；有限评估下的奖励黑客。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\机制说明_20261210.md · L13-41"
+        },
+        {
+          "k": "规则唯一源表",
+          "v": "七条规则各归一处源：禁词与退出码、豁免标记、DSH 内模型路由、外部 CLI 受控路线与档位、工作线首行、清洗双签、交接件与待办谁优先。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\机制说明_20261210.md · L49-61"
+        },
+        {
+          "k": "强制载体 · 门禁",
+          "v": "prose-check.js（硬命中退出码 1）；prose-core/index.js 的 SKIP_MARK 只认三段式；delivery-guard（默认 catalog 档）；check_report_style.py；writer-preset 的 runGate。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\机制说明_20261210.md · L55-56"
+        },
+        {
+          "k": "强制载体 · 外部路线",
+          "v": "codex_worker.py 启动前按 resolve_codex_policy 硬校验 Astra 档位并调用 check_route_guard；antigravity_review.py 同样调用；routes.json 缺失/不合法、emergency_stop=true、--route 不在 enabled_routes 均退 2 且 0 外部调用。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\机制说明_20261210.md · L58"
+        },
+        {
+          "k": "人工载体",
+          "v": "清洗双签：无脚本强制，人工（用户放行写回执头，审核员放行写 _reviewer_ledger.md 的「已确认」栏）；交接件与待办谁优先：无脚本强制，人工按更新时点与产物本体判新旧。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\机制说明_20261210.md · L60-61"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "机制说明_20261210.md 自身；被全局交付纪律与各说明引用"
+        },
+        {
+          "cat": "index",
+          "t": "模型路由表.md、工作线枚举_20261210.md（唯一源表逐条对应）"
+        },
+        {
+          "cat": "tool",
+          "t": "prose-check.js；prose-core/index.js；delivery-guard；check_report_style.py；writer-preset runGate；paisley/policy.py + routes.json；init_project.ps1"
+        }
+      ]
+    },
+    "index": {
+      "label": "说明索引",
+      "full": "说明索引（_工作台\\说明\\_INDEX.md）",
+      "kind": "doc",
+      "layer": "base",
+      "one": "全量现行说明按场景与别名汇总；说明按索引取用，不整目录读。",
+      "snap": [
+        {
+          "k": "维护方式",
+          "v": "全量现行说明按场景与别名汇总在 _工作台/说明/_INDEX.md；AGENTS.md 索引节只留高频路由；_INDEX.md 禁手改，_index_legacy.tsv 只减不增。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L8、L33"
+        },
+        {
+          "k": "新说明",
+          "v": "文首写 4 必填 frontmatter（kind／status／domain／when；when 建议 15–45 字、硬上限 60 码点）；新文件用 node _工作台/脚本/build_docs_index.mjs --new。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L8"
+        },
+        {
+          "k": "不收录",
+          "v": "DSH 侧外审、复盘与施工单统一落 _工作台外审<日期_主题>，不进 _INDEX.md，由现行母件留指针。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L24"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "index",
+          "t": "_工作台\\说明\\_INDEX.md；_index_legacy.tsv；_工作台\\脚本\\build_docs_index.mjs"
+        },
+        {
+          "cat": "gov",
+          "t": "C:\\Agent\\UR\\AGENTS.md 分层与索引节"
+        },
+        {
+          "cat": "card",
+          "t": "各说明的 frontmatter（kind/status/domain/when）"
+        },
+        {
+          "cat": "tool",
+          "t": "node _工作台/脚本/build_docs_index.mjs --new（新增说明时）"
+        }
+      ]
+    },
+    "lines": {
+      "label": "工作线枚举",
+      "full": "工作线枚举与初始化口径（工作线枚举_20261210.md）",
+      "kind": "doc",
+      "layer": "route",
+      "one": "工作线短码与初始化的唯一源；项目根首行、初始化脚本分支、四张工序卡都指到本件。",
+      "snap": [
+        {
+          "k": "四个短码",
+          "v": "qual、quant、skill-dev、desk-research；轻量速查不设第五档，免跑初始化脚本，只留来源台账与结论简报。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工作线枚举_20261210.md · L5"
+        },
+        {
+          "k": "首行写法",
+          "v": "工作线：<短码>，全角冒号，冒号后不加空格；解析兼容半角与空格，写入一律全角不加空格。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工作线枚举_20261210.md · L9"
+        },
+        {
+          "k": "对应工序卡",
+          "v": "qual → 定性卡；quant → 定量卡；skill-dev → 技能工程卡；desk-research → 桌面研究卡。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工作线枚举_20261210.md · L11"
+        },
+        {
+          "k": "两层铺法",
+          "v": "底座五样（AGENTS.md、CURRENT_STATE.md、_TODO.md、过程记录、_scratch）四线都铺；qual、quant 与项目级 desk-research 另铺 SUPERVISOR_BRIEF.md、_reviewer_ledger.md、六个子目录、delete、归档；skill-dev 只铺底座五样。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工作线枚举_20261210.md · L13"
+        },
+        {
+          "k": "task_fsm scope 映射",
+          "v": "skill-dev 与根目录治理任务 → dsh_eng；qual、quant、desk-research（项目级）→ ur_proj；不新造第五档工作线。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工作线枚举_20261210.md · L25-34"
+        },
+        {
+          "k": "初始化脚本退出码",
+          "v": "init_project.ps1：2 未知短码；3 已有 AGENTS.md 声明短码与 -Line 不一致；4 目标是工作区根自身或落在 _工作台及其子目录；三个都是拒跑，不写文件。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工作线枚举_20261210.md · L21"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "工作线枚举_20261210.md；根 AGENTS.md 分层 / 索引节"
+        },
+        {
+          "cat": "card",
+          "t": "四张工序卡（一一对应）；小助理卡.md 管家规则 L23（判定工作线）"
+        },
+        {
+          "cat": "index",
+          "t": "_工作台\\说明\\_INDEX.md；佩斯利公园_受控路线操作单.md 第一、二节（scope 映射引用）"
+        },
+        {
+          "cat": "tool",
+          "t": "_工作台\\脚本\\init_project.ps1；_工作台\\脚本\\task_fsm.py（SCOPES 只认 dsh_eng / ur_proj）"
+        }
+      ]
+    },
+    "routing": {
+      "label": "模型路由表",
+      "full": "模型路由表（模型路由表.md）",
+      "kind": "doc",
+      "layer": "route",
+      "one": "DSH 内模型路由的唯一源：来源、模型与档位怎么写以本表为准；未点名时子代理继承父会话。",
+      "snap": [
+        {
+          "k": "主表条数",
+          "v": "11 条：three-seven 4 条（含 deepseek-v4.1-flash 与 agent-default-model 现用值）、esprit-de-corps 2 条、dsh-provider-qoder 3 条、deepseek-account 1 条、google 1 条。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L9-21"
+        },
+        {
+          "k": "兜底行（未点名）",
+          "v": "子代理继承父会话的来源、模型与档位：provider、model、reasoning_effort 三样全不写；defaultModel 当前为空（与父 Agent 相同）；工具回包未回显来源时写「继承父会话（未回显具体来源）」。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L38"
+        },
+        {
+          "k": "显式选路",
+          "v": "provider 与 model 同时写；reasoning_effort 只在同一次调用一起写才允许带；省略档位用所选模型自己的默认档，不继承父会话档。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L39"
+        },
+        {
+          "k": "官方设置页",
+          "v": "「插件 → 子智能体」设置页一处保存写 subagent-model-selection-settings（enabled、allowedModels、defaultModel）与 subagent（maxDepth、maxActiveSubagents）；每次委派读取当前值，保存后下一次委派生效。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L40"
+        },
+        {
+          "k": "悬空与禁派",
+          "v": "deepseek-account/deepseek-v4.1-flash（实测回 400）；dsh-provider-qoder/qfmodel（2026-12-10 撤下）；google/gemini-4-carbon 与 gemini-4-neon 已启用但未进授权名单，不算悬空。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L25-32"
+        },
+        {
+          "k": "外审槽位",
+          "v": "外审规划与审核：Antigravity neon，日常 high，深水档 xhigh 须 DSH 派发前确认；外审执行：Codex CLI gpt-6.3-astra，档位由 paisley/policy.py 唯一版本化解析。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L58-59"
+        },
+        {
+          "k": "标记与默认",
+          "v": "重拉目录或升级后，「人工固定」保留不动，「默认」按新目录替换并先把旧值写进「旧默认模型与档位」一栏。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\模型路由表.md · L50"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "模型路由表.md；根 AGENTS.md 索引节条「派活前选模型、查路由」"
+        },
+        {
+          "cat": "card",
+          "t": "小助理卡.md 管家、审核员、写手、编辑、执行多张卡（路由只留指针）；机制说明强制载体表"
+        },
+        {
+          "cat": "index",
+          "t": "_工作台\\说明\\_INDEX.md"
+        },
+        {
+          "cat": "tool",
+          "t": "官方「插件 → 子智能体」设置页；profile 的 subagent-model-selection-settings 与 subagent；paisley/policy.py；各预设（writer-preset、reviewer-preset 等）；list_subagent_models"
+        }
+      ]
+    },
+    "routesjson": {
+      "label": "routes.json",
+      "full": "routes.json（_工作台\\脚本\\paisley\\routes.json）",
+      "kind": "doc",
+      "layer": "route",
+      "one": "佩斯利公园外部路线的运行开关：唯一放行开关是 enabled_routes，B 未列入保持禁用。",
+      "snap": [
+        {
+          "k": "default_route",
+          "v": "A",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L2"
+        },
+        {
+          "k": "enabled_routes",
+          "v": "[A, legacy]",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L3-6"
+        },
+        {
+          "k": "task_overrides",
+          "v": "{}（只能选择已启用路线、不得绕过 enabled_routes）",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L7"
+        },
+        {
+          "k": "emergency_stop",
+          "v": "false",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L8"
+        },
+        {
+          "k": "notes",
+          "v": "2026-12-15 小修回归通过后切换默认路线为 A；legacy 保留为显式兼容路线；B 未列入 enabled_routes，保持禁用；槽位与档位定义唯一源在 policy.py。",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L9"
+        },
+        {
+          "k": "槽位与档位定义",
+          "v": "待核 · 降级指针",
+          "st": "degraded",
+          "note": "本原型快照未读取 _工作台脚本paisleypolicy.py；唯一源在 policy.py（routes.json L9 指向）。",
+          "s": "C:\\Agent\\UR\\_工作台\\脚本\\paisley\\routes.json · L9"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "tool",
+          "t": "routes.json；_工作台\\脚本\\paisley\\policy.py；antigravity_review.py；codex_worker.py；b_execute.py"
+        },
+        {
+          "cat": "gov",
+          "t": "佩斯利公园_受控路线操作单.md 第一、四节；根 AGENTS.md L105（调度改造现状）"
+        },
+        {
+          "cat": "index",
+          "t": "佩斯利公园_路由与恢复.md；机制说明_20261210.md 强制载体表（外部 CLI 受控路线与档位）"
+        },
+        {
+          "cat": "card",
+          "t": "工序卡_技能工程_20261209.md L3（走路线 A/B 时服从本卡人工门）"
+        }
+      ]
+    },
+    "sop": {
+      "label": "佩斯利操作单",
+      "full": "佩斯利公园：受控路线操作单（佩斯利公园_受控路线操作单.md）",
+      "kind": "doc",
+      "layer": "route",
+      "one": "常规受控任务从 P 到 task_fsm 收口的槽位步骤与硬规则；主要按路线 A 与有独立 git 仓的项目任务写。",
+      "snap": [
+        {
+          "k": "范围",
+          "v": "常规受控任务总入口，按路线 A 写；根目录治理任务（工作目录 C:AgentUR）走第二节独立分支，不套用 E 的 git 干净检查与项目 _TODO.md 边界。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L11-15、L39"
+        },
+        {
+          "k": "授权粒度",
+          "v": "用户点名「走路径 A」视为一次性授权正常 P→E→R 各 1 轮；不含异常回退与同错连败后的继续重跑。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L23"
+        },
+        {
+          "k": "必停（中间节点）",
+          "v": "P 回执到达并完成授权冻结之后；出现 EXEC_BLOCKED、证据门拒收、需回退、同错第 2 次、R 判 changes_required、EXECUTION_UNKNOWN；禁止同回合私自回滚并连跑。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L27-31"
+        },
+        {
+          "k": "槽位模型",
+          "v": "P 与 R 槽用 antigravity_review.py（Antigravity neon，档位从 policy.py 取）；E 槽用 codex_worker.py（Codex，档位从 policy.py 取）；task_fsm 行写 --worker codex_sol --gate agy_neon。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L22、L54-62、L88-96、L114-120"
+        },
+        {
+          "k": "产物",
+          "v": "P 槽：request_P.md、receipt_P_neon.md、receipt_P_neon_thread.json、paisley_sidecar.json；冻结件：authorization_<task>_<date>.md、frozen_checks.json；E/R 槽各有 request/回执/结构化件/侧车。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L45-48"
+        },
+        {
+          "k": "根目录分支",
+          "v": "根目录治理任务：独立临时副本或前后快照 diff；输出固定落 _工作台_tmp<task>_routeA；收口由管家小助理回写 _工作台TODO.md 并附快照 diff 与哈希。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\佩斯利公园_受控路线操作单.md · L39"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "佩斯利公园_受控路线操作单.md；佩斯利公园_路由与恢复.md；paisley-park_20261110.md 第十八、十九节"
+        },
+        {
+          "cat": "card",
+          "t": "工序卡_技能工程_20261209.md（人工门与连败两轮仍服从本卡）"
+        },
+        {
+          "cat": "index",
+          "t": "根 AGENTS.md 索引节佩斯利行；机制说明_20261210.md 强制载体表"
+        },
+        {
+          "cat": "tool",
+          "t": "antigravity_review.py；codex_worker.py；task_fsm.py；paisley/policy.py；paisley/evidence.py；paisley/contracts.py；paisley/adapters/"
+        }
+      ]
+    },
+    "cards": {
+      "label": "小助理卡",
+      "full": "小助理卡.md（小助理管理页的数据源）",
+      "kind": "card",
+      "layer": "cards",
+      "one": "三张小助理卡与附属三件的字段源，加上「链路」推出的附属清单；改完刷新界面即见，不用重启应用。",
+      "snap": [
+        {
+          "k": "解析规则",
+          "v": "## 小助理 下每个 ### 是一张卡，- 键：值 是字段；规则可写多行按顺序累积；工具用顿号分隔。## 链路 每行是「上级 → 下级：说明」，附属清单由链路每一行推出。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L3-5"
+        },
+        {
+          "k": "卡片区",
+          "v": "管家、审核员、分析三张卡占卡位；写手、编辑、执行从 2026-12-10 起移到 ## 附属 备查，页面不显示为卡。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L5、L65-67"
+        },
+        {
+          "k": "链路",
+          "v": "8 行：管家→执行；管家→外部 CLI（佩斯利路线 A/B）；审核员→执行（subagent / subagent_deep）；审核员→写手；审核员→编辑；审核员↔分析（文件交接两行）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L113-122"
+        },
+        {
+          "k": "细则落点",
+          "v": "卡底「细则见」未写目录的文件均在 _工作台说明 下；卡面代号与简称读法见 工序卡与小助理卡的代号与说法_20261210.md。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L5"
+        },
+        {
+          "k": "模型 · 档位（会话头徽章）",
+          "v": "未知",
+          "st": "missing",
+          "note": "数据来自宿主 /workbench/session-model，不是这份文件的字段，读不到写「未知」。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L7"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "card",
+          "t": "小助理卡.md 自身（改完刷新界面即见，不用重启应用）；小助理卡头 L1-7 解析规则"
+        },
+        {
+          "cat": "index",
+          "t": "工序卡与小助理卡的代号与说法_20261210.md；_工作台\\说明\\_INDEX.md"
+        },
+        {
+          "cat": "tool",
+          "t": "C:\\Agent\\_tools\\workbench-panel（小助理页解析与渲染）；三张卡对应预设 butler / reviewer / analyst；present 卡片"
+        },
+        {
+          "cat": "card",
+          "t": "待核：除工作台插件外是否还有模块直接读小助理卡.md，本原型未扫插件源"
+        }
+      ]
+    },
+    "q_card": {
+      "label": "定性工序卡",
+      "full": "工序卡：定性研究（工序卡_定性_20261209.md）",
+      "kind": "card",
+      "layer": "cards",
+      "one": "只管定性研究从需求收束到交付的阶段完成条件；五站各写前提、产出与中间节点；技能细则归技能自身。",
+      "snap": [
+        {
+          "k": "阶段一 需求收束 · 中间节点",
+          "v": "访谈大纲、甄别问卷与现场手册定稿，人签字后进执行。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定性_20261209.md · L5-7"
+        },
+        {
+          "k": "阶段二 执行 · 中间节点",
+          "v": "样本构成、执行记录与逐字稿齐备，人确认后进分析。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定性_20261209.md · L8-10"
+        },
+        {
+          "k": "阶段三 分析 · 中间节点",
+          "v": "主题表与章节地图确认，人签字冻结后进报告。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定性_20261209.md · L11-13"
+        },
+        {
+          "k": "阶段四 报告 · 中间节点",
+          "v": "核心主题覆盖与原话出处（含受访者编号）逐条核对，报告交人签字，签后进交付。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定性_20261209.md · L14-16"
+        },
+        {
+          "k": "阶段五 交付 · 中间节点",
+          "v": "交付目录只放清单终稿与版本号，人点名放行；过程件归 过程记录。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定性_20261209.md · L17-19"
+        },
+        {
+          "k": "卡片体量",
+          "v": "共 19 行，不超过 25 行；只管阶段算不算完成，不与技能正文重复。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定性_20261209.md · L1-19；C:\\Agent\\UR\\_工作台\\说明\\工作流改善说明_20261210.md · L23"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "card",
+          "t": "工序卡_定性_20261209.md；声明 工作线：qual 的项目 AGENTS.md"
+        },
+        {
+          "cat": "gov",
+          "t": "工作线枚举_20261210.md L11（qual 对应本卡）、L13（qual 铺法）；_工作台\\说明\\_INDEX.md"
+        },
+        {
+          "cat": "index",
+          "t": "模板_规格_研究问题与分母边界_20261210.md；根 AGENTS.md 索引节"
+        },
+        {
+          "cat": "tool",
+          "t": "init_project.ps1（qual 铺十五项）；审核员 / 写手预设；技能 mece-tool、adaptor、echoes-act1、echoes-act2、handout、jamais-vu、gold-experience-requiem"
+        }
+      ]
+    },
+    "qn_card": {
+      "label": "定量工序卡",
+      "full": "工序卡：定量研究（工序卡_定量_20261209.md）",
+      "kind": "card",
+      "layer": "cards",
+      "one": "只管定量研究从需求与问卷到交付的阶段完成条件；六站，含清洗双签与数据视图中间节点。",
+      "snap": [
+        {
+          "k": "阶段一 需求与问卷 · 中间节点",
+          "v": "问卷定稿与样本量口径人签字，可同时一次性授权本轮外部送审；采数回传后进数据清洗。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定量_20261209.md · L5-7"
+        },
+        {
+          "k": "阶段二 数据清洗 · 中间节点",
+          "v": "分析文件、清洗脚本与变量映射由用户与审核员双签放行，签后进数据视图。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定量_20261209.md · L8-10"
+        },
+        {
+          "k": "阶段三 数据视图 · 中间节点",
+          "v": "中间节点放行，人确认数据视图并定下分析计划后进建模。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定量_20261209.md · L11-13"
+        },
+        {
+          "k": "阶段四 建模 · 中间节点",
+          "v": "模型取舍人签字，读数清单核对行号无误后进报告。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定量_20261209.md · L14-16"
+        },
+        {
+          "k": "阶段五 报告 · 中间节点",
+          "v": "外审回执、必写读数与图表读数逐条核对，报告交人签字后进交付。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定量_20261209.md · L17-19"
+        },
+        {
+          "k": "阶段六 交付 · 中间节点",
+          "v": "交付目录只放清单终稿与版本号，人点名放行；过程件归 过程记录。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定量_20261209.md · L20-22"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "card",
+          "t": "工序卡_定量_20261209.md；声明 工作线：quant 的项目 AGENTS.md"
+        },
+        {
+          "cat": "gov",
+          "t": "工作线枚举_20261210.md L11、L13、task_fsm scope 映射 L25-34"
+        },
+        {
+          "cat": "index",
+          "t": "机制说明_20261210.md（清洗双签唯一源与人工载体）；报告门检_20261026.md"
+        },
+        {
+          "cat": "tool",
+          "t": "init_project.ps1（quant 铺法）；预设 analyst / reviewer / writer；技能 dataset-cleaner、hermit-purple、regression、quant-segment-comparator、paper-moon-king、report-visuals、report-figures-traceable、jamais-vu、md-to-research-xlsx"
+        }
+      ]
+    },
+    "sd_card": {
+      "label": "技能工程卡",
+      "full": "工序卡：技能工程（工序卡_技能工程_20261209.md）",
+      "kind": "card",
+      "layer": "cards",
+      "one": "只管技能与插件从规划到发布的阶段完成条件；六站，并在第 5 行写分流门槛；根目录治理任务按单借用本卡。",
+      "snap": [
+        {
+          "k": "分流门槛",
+          "v": "三文件以内、不改上下游共用的接口与口径约定、三十分钟预算内可验 → 同会话直做；任一不满足即超线：先落规格、切新会话拆批；凡动 cordis.patch.yml、凭据或 base.tsv，即使未超三文件也按超线办。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L5"
+        },
+        {
+          "k": "阶段一 规划 · 中间节点",
+          "v": "开工签字含两样：业务口径与两三条固定输入验收样例（可同时一次性授权本轮外部送审），签齐才开工。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L7-9"
+        },
+        {
+          "k": "阶段二 施工 · 中间节点",
+          "v": "本批提交完成即进验收；施工期间遇四类情形必须停下请示：触及已签业务口径、同一门检连败两轮、要放宽或删减既有门禁、触及不可撤回的外部写入或推送。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L10-12"
+        },
+        {
+          "k": "阶段三 验收 · 中间节点",
+          "v": "门检与验收样例读数对上，经用户下令送审（已一次性授权的除外），进审核。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L13-15"
+        },
+        {
+          "k": "阶段四 审核 · 中间节点",
+          "v": "阻断清零或人裁定降级，经用户下令送审，进无背景全量复核；有阻断退回施工。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L16-18"
+        },
+        {
+          "k": "阶段五 无背景全量复核 · 中间节点",
+          "v": "阻断清零、余项登记在案不带病发布，人签字后进发布；有阻断退回施工。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L19-21"
+        },
+        {
+          "k": "阶段六 发布 · 中间节点",
+          "v": "发布包与镜像校验哈希一致，或本地插件进程启动时间晚于插件文件最后修改时间且冒烟测试通过；人点名确认交付。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L22-24"
+        },
+        {
+          "k": "路线约束",
+          "v": "走佩斯利公园受控路线 A/B 时，槽位步骤见操作单，人工门与「同一门检连败两轮即停」仍服从本卡。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L3"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "card",
+          "t": "工序卡_技能工程_20261209.md；C:\\Agent\\UR\\小助理面板改造\\AGENTS.md（工作线：skill-dev）"
+        },
+        {
+          "cat": "gov",
+          "t": "根 AGENTS.md L59（根目录借卡口径）；工作线枚举 L7、L13、L25-34"
+        },
+        {
+          "cat": "index",
+          "t": "模板_规格_业务口径与术语边界_20261210.md；模板_无背景全量复核求援件_20261210.md；佩斯利公园_受控路线操作单.md"
+        },
+        {
+          "cat": "tool",
+          "t": "init_project.ps1（skill-dev 铺法）；subagent / 执行小助理；paisley 受控路线各脚本"
+        }
+      ]
+    },
+    "dr_card": {
+      "label": "桌面研究卡",
+      "full": "工序卡：桌面研究（工序卡_桌面研究_20261209.md）",
+      "kind": "card",
+      "layer": "cards",
+      "one": "只管桌面研究从需求收束到交付的阶段完成条件；五站，另有轻量速查入口分流与证据四档 T1–T4。",
+      "snap": [
+        {
+          "k": "入口分流",
+          "v": "轻量速查（一天以内、单一问题）免建完整项目骨架，只留来源台账与结论简报两件，落当次工作面；结论简报写盘为 .md 并经卡片交付。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_桌面研究_20261209.md · L4"
+        },
+        {
+          "k": "阶段一 需求收束 · 中间节点",
+          "v": "指标与表述边界人签字后进外部取证（轻量速查免这一步）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_桌面研究_20261209.md · L6-8"
+        },
+        {
+          "k": "阶段二 外部取证 · 中间节点",
+          "v": "取证清单与来源登记齐全，人确认后进核验入库。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_桌面研究_20261209.md · L9-11"
+        },
+        {
+          "k": "阶段三 核验入库 · 中间节点",
+          "v": "项目级由审核员签入库清单，轻量速查由人确认；补不到的缺口登记为已知缺口、降级表述后放行。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_桌面研究_20261209.md · L12-14"
+        },
+        {
+          "k": "阶段四 交叉印证与综合判断 · 中间节点",
+          "v": "冲突与区间逐条列明，综合判断人核后进报告与交付。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_桌面研究_20261209.md · L15-17"
+        },
+        {
+          "k": "阶段五 报告与交付 · 中间节点",
+          "v": "结论经人签字后交付，交付目录只留终稿与清单；过程件归 过程记录。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_桌面研究_20261209.md · L18-20"
+        },
+        {
+          "k": "证据四档",
+          "v": "T1 一手事实；T2 第三方监测与一手专家；T3 二手转述与 AI 汇总；T4 推测与线索；未交代方法论的降一档。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_桌面研究_20261209.md · L22-23"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "card",
+          "t": "工序卡_桌面研究_20261209.md；声明工作线：desk-research 的 AGENTS.md"
+        },
+        {
+          "cat": "gov",
+          "t": "工作线枚举_20261210.md L5、L11、L13、L25-34"
+        },
+        {
+          "cat": "index",
+          "t": "根 AGENTS.md 工作链条（shivers 前置收束）；_工作台\\说明\\_INDEX.md"
+        },
+        {
+          "cat": "tool",
+          "t": "技能 shivers；init_project.ps1（desk-research 铺法）；审核员（项目级签入库清单）；执行小助理（外部取证）"
+        }
+      ]
+    },
+    "handoff": {
+      "label": "交接件",
+      "full": "交接件（_工作台\\交接\\_handoff_*.md）",
+      "kind": "product",
+      "layer": "product",
+      "one": "会话交接的落盘件；取修改时间最新的一份，写清做完什么、留了什么、下一步与关键路径。",
+      "snap": [
+        {
+          "k": "取用规则",
+          "v": "按文件名日期加字母后缀取 _handoff_*.md 里最新的一份（_handoff_YYYYMMDD[a-z]{0,2}.md，无后缀早于带后缀），不全树 glob。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L28"
+        },
+        {
+          "k": "内容",
+          "v": "写清做完什么、留了什么、下一步与关键路径；超过九十天移进归档目录。",
+          "s": "~/.agents/AGENTS.md · 收尾"
+        },
+        {
+          "k": "新旧判据",
+          "v": "交接件与旧状态冲突时按更新时点与产物本体判新旧：新交接件高于旧状态；交接件落盘后在 TODO 标完且有产物的条目以 TODO 为准。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L21；C:\\Agent\\UR\\_工作台\\说明\\工作流改善说明_20261210.md · L37"
+        },
+        {
+          "k": "读取方",
+          "v": "管家小助理与审核员小助理开工会话先读最新交接件。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L21、L40"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md 收尾（写交接件、回写 AGENTS.md 与工作台.md、更新工作台面板）"
+        },
+        {
+          "cat": "index",
+          "t": "根 AGENTS.md 待办与开工 L28（命名与取最新规则）；_工作台\\交接\\归档说明"
+        },
+        {
+          "cat": "card",
+          "t": "小助理卡.md 管家规则 L21、审核员规则 L40"
+        },
+        {
+          "cat": "tool",
+          "t": "_工作台\\交接\\_handoff_*.md；工作台面板"
+        }
+      ]
+    },
+    "todo": {
+      "label": "TODO 表",
+      "full": "TODO 表（_工作台\\TODO.md / 项目 _TODO.md）",
+      "kind": "product",
+      "layer": "product",
+      "one": "待办与开工的落盘件；只留能动手的条目，做完标完成并附产物路径，收尾前整行删。",
+      "snap": [
+        {
+          "k": "结构",
+          "v": "三段：## 现在在做 不超过五条；中间按摊；末节 ## 押后与缓办 一摊一行写唤醒条件与指针。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L28"
+        },
+        {
+          "k": "清行规则",
+          "v": "两步清行：做完先标 - [x] 并在行尾附产物路径；写新交接件、把条目记进交接件第二节证据表之后再整行删。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L28"
+        },
+        {
+          "k": "读取时机",
+          "v": "管家开工读完最新交接件，再读 TODO 第一节与 AGENTS.md 默认范围，最后看 工作台.md。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L21"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "根 AGENTS.md「待办与开工」L28"
+        },
+        {
+          "cat": "card",
+          "t": "小助理卡.md 管家规则 L21"
+        },
+        {
+          "cat": "index",
+          "t": "_工作台\\说明\\待办拆解_*.md（超过三条的押后摊拆出）"
+        },
+        {
+          "cat": "tool",
+          "t": "_工作台\\TODO.md；项目根 _TODO.md；佩斯利根目录分支收口回写 TODO 并附快照 diff 与哈希"
+        }
+      ]
+    },
+    "workbench": {
+      "label": "工作台.md",
+      "full": "工作台.md（工作台面板的数据源）",
+      "kind": "product",
+      "layer": "product",
+      "one": "工作台面板的数据源；每次收尾更新；面板插件源在 C:\\Agent\\_tools\\workbench-panel。",
+      "snap": [
+        {
+          "k": "定位",
+          "v": "工作台.md 是工作台面板的数据源；每次收尾更新。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L22"
+        },
+        {
+          "k": "生效时机",
+          "v": "改工作台页面与插件注册要重启应用才生效，刷新页面不算。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L27"
+        },
+        {
+          "k": "结构改动",
+          "v": "看板结构改动（加列、改表头）属 DSH 侧，动之前说清改哪几行。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L55"
+        },
+        {
+          "k": "插件源",
+          "v": "C:Agent_toolsworkbench-panel；写手、审核员、分析师预设分别在 writer-preset、reviewer-preset、analyst-preset。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L24"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "根 AGENTS.md L22、L55、L91（工作台）"
+        },
+        {
+          "cat": "card",
+          "t": "小助理卡.md（小助理页数据源）；工作台.md 自身"
+        },
+        {
+          "cat": "tool",
+          "t": "C:\\Agent\\_tools\\workbench-panel；profile cordis.patch.yml（插件注册）；present 卡片"
+        },
+        {
+          "cat": "index",
+          "t": "待核：/workbench/session-model 等接口行为本原型未核验"
+        }
+      ]
+    },
+    "ledger": {
+      "label": "审核账本",
+      "full": "审核账本与项目状态（_reviewer_ledger.md、CURRENT_STATE.md）",
+      "kind": "product",
+      "layer": "product",
+      "one": "项目监督与双签的落盘件：审核记录、修改单与清洗双签的「已确认」栏。",
+      "snap": [
+        {
+          "k": "位置",
+          "v": "项目根 _reviewer_ledger.md，配 CURRENT_STATE.md、SUPERVISOR_BRIEF.md、_reviewer_ledger.md。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L9"
+        },
+        {
+          "k": "清洗双签",
+          "v": "无脚本强制，人工：用户放行写回执头，审核员放行写 _reviewer_ledger.md 的「已确认」栏。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\机制说明_20261210.md · L60"
+        },
+        {
+          "k": "铺法",
+          "v": "qual、quant 与项目级 desk-research 另铺 SUPERVISOR_BRIEF.md 与 _reviewer_ledger.md；skill-dev 只铺底座五样。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工作线枚举_20261210.md · L13"
+        },
+        {
+          "k": "窄口子",
+          "v": "看板与账本只开窄口子：可读表格几列、某节在不在、行数与行标题；读到的正文留在原处。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L55"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "根 AGENTS.md 分层 L9；窄口子 L55"
+        },
+        {
+          "cat": "index",
+          "t": "机制说明_20261210.md「清洗双签」行（L60）"
+        },
+        {
+          "cat": "card",
+          "t": "小助理卡.md 审核员规则 L37、L40"
+        },
+        {
+          "cat": "tool",
+          "t": "项目 _reviewer_ledger.md、CURRENT_STATE.md、SUPERVISOR_BRIEF.md；research-project-governance 技能"
+        }
+      ]
+    },
+    "receipts": {
+      "label": "回执与读数",
+      "full": "回执、读数清单与数据视图（过程记录\\回执、读数清单等）",
+      "kind": "product",
+      "layer": "product",
+      "one": "各角色交回的过程件与回执：派工回执、审核回执、分析回执与读数清单、测试记录与未决项。",
+      "snap": [
+        {
+          "k": "验收回执两列",
+          "v": "验收回执分静态证据与运行证据两列，没实跑的标「未验证」。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_技能工程_20261209.md · L14"
+        },
+        {
+          "k": "派工回执",
+          "v": "逐条对产物：交了什么、没交什么、为什么，一行对一条；缺产物一律按未完成退回去。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\派工与验收口径_20261209.md · L33"
+        },
+        {
+          "k": "分析读数",
+          "v": "每个读数带样本量、分母与缺失数，比例配误差范围（ME）；每个中间节点先出数据视图等放行。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L61-62"
+        },
+        {
+          "k": "写手回执",
+          "v": "交稿附三行读数回执，必写读数一条不能少；必写核对只报不判。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L82、L84"
+        },
+        {
+          "k": "归档",
+          "v": "外审、复盘与施工单统一落 _工作台外审<日期_主题>，不进 _INDEX.md，由现行母件留指针。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L24"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "派工与验收口径_20261209.md 第三、五、六节"
+        },
+        {
+          "cat": "card",
+          "t": "各卡回执规则：审核员修改单、写手三行读数、执行四件、分析读数清单"
+        },
+        {
+          "cat": "index",
+          "t": "根 AGENTS.md L24（外审落点）；_工作台\\说明\\_INDEX.md"
+        },
+        {
+          "cat": "tool",
+          "t": "任务目录 slot_P\\、slot_E\\、slot_R\\；_工作台\\外审\\<日期_主题>\\；task_fsm.py 与 _工作台\\状态机_任务表.md"
+        }
+      ]
+    },
+    "report": {
+      "label": "报告与交付件",
+      "full": "报告正文与交付件（用研交付物）",
+      "kind": "product",
+      "layer": "product",
+      "one": "用研报告正文与交付成品；管家默认范围不读正文，原型只表结构不展开内容。",
+      "snap": [
+        {
+          "k": "写作链",
+          "v": "按项目既有骨架由写手按节型扩写各节；引语中译走 echoes-act2；成稿过 gold-experience-requiem（定性卡阶段四）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定性_20261209.md · L15"
+        },
+        {
+          "k": "审核边界",
+          "v": "审核员只出修改单，不写正文，不替执行小助理改文件。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\小助理卡.md · L44"
+        },
+        {
+          "k": "交付排版",
+          "v": "docx 走 jamais-vu；打印件走 handout；附表走 md-to-research-xlsx；图表走 report-visuals 与 report-figures-traceable（定量卡阶段五至六）。",
+          "s": "C:\\Agent\\UR\\_工作台\\说明\\工序卡_定量_20261209.md · L18、L21；C:\\Agent\\UR\\_工作台\\说明\\工序卡_定性_20261209.md · L18"
+        },
+        {
+          "k": "范围界线",
+          "v": "研究正文不在管家默认范围；问卷、访谈大纲、报告正文、逐字稿、数据文件与账本结论都不读（原型不读任何研究内容）。",
+          "s": "C:\\Agent\\UR\\AGENTS.md · L53"
+        }
+      ],
+      "impact": [
+        {
+          "cat": "gov",
+          "t": "~/.agents/AGENTS.md 交付纪律（红线闸、体检单、三段式豁免）；根 AGENTS.md 默认范围 L51-57"
+        },
+        {
+          "cat": "card",
+          "t": "工序卡_定性 L14-18；工序卡_定量 L17-21；报告门检_20261026.md"
+        },
+        {
+          "cat": "index",
+          "t": "_工作台\\说明\\_INDEX.md"
+        },
+        {
+          "cat": "tool",
+          "t": "预设 writer；C:\\Agent\\_tools\\reviewer-preset\\prose-check.js；C:\\Agent\\_tools\\prose-core；_工作台\\脚本\\check_report_style.py；技能 jamais-vu、handout、md-to-html"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "s": "user",
+      "t": "butler",
+      "type": "delegate",
+      "l": "用户直接开会话"
+    },
+    {
+      "s": "user",
+      "t": "reviewer",
+      "type": "delegate",
+      "l": "用户直接开会话"
+    },
+    {
+      "s": "user",
+      "t": "analyst",
+      "type": "delegate",
+      "l": "用户直接开会话"
+    },
+    {
+      "s": "butler",
+      "t": "executor",
+      "type": "delegate",
+      "l": "subagent · 继承管家卡；一次最多两个，第二个不同任务须审批"
+    },
+    {
+      "s": "reviewer",
+      "t": "executor",
+      "type": "delegate",
+      "l": "subagent（机械）/ subagent_deep（判断）· standard 卡"
+    },
+    {
+      "s": "reviewer",
+      "t": "writer",
+      "type": "delegate",
+      "l": "writer 工具 · 一次一节 · 十栏派工单"
+    },
+    {
+      "s": "reviewer",
+      "t": "editor",
+      "type": "delegate",
+      "l": "editor 工具 · 只挑词不改稿 · 不单开会话"
+    },
+    {
+      "s": "reviewer",
+      "t": "analyst",
+      "type": "delegate",
+      "l": "文件交接：派工单与回执，不派子会话"
+    },
+    {
+      "s": "analyst",
+      "t": "reviewer",
+      "type": "delegate",
+      "l": "文件交接：数据视图、决策单、分析回执与读数清单"
+    },
+    {
+      "s": "butler",
+      "t": "paisley",
+      "type": "paisley",
+      "l": "受控调用：antigravity_review.py（P/R 槽 Neon）· codex_worker.py（E 槽 Codex）"
+    },
+    {
+      "s": "butler",
+      "t": "handoff",
+      "type": "read",
+      "l": "开工先读最新 _handoff_*.md"
+    },
+    {
+      "s": "butler",
+      "t": "workbench",
+      "type": "read",
+      "l": "最后看 工作台.md"
+    },
+    {
+      "s": "butler",
+      "t": "wAg",
+      "type": "read",
+      "l": "默认范围、工作链条与硬线"
+    },
+    {
+      "s": "butler",
+      "t": "gAg",
+      "type": "read",
+      "l": "交付纪律与写作规范"
+    },
+    {
+      "s": "butler",
+      "t": "lines",
+      "type": "read",
+      "l": "判定工作线；根目录按单借用技能工程卡"
+    },
+    {
+      "s": "butler",
+      "t": "sd_card",
+      "type": "read",
+      "l": "按第 5 行分流门槛判断直做或超线"
+    },
+    {
+      "s": "butler",
+      "t": "routing",
+      "type": "read",
+      "l": "派活来源与档位；未点名按兜底行"
+    },
+    {
+      "s": "butler",
+      "t": "index",
+      "type": "read",
+      "l": "说明按索引取用，不整目录读"
+    },
+    {
+      "s": "butler",
+      "t": "mech",
+      "type": "read",
+      "l": "查规则唯一源与强制载体"
+    },
+    {
+      "s": "butler",
+      "t": "todo",
+      "type": "read",
+      "l": "开工再读 _工作台TODO.md 第一节"
+    },
+    {
+      "s": "reviewer",
+      "t": "gAg",
+      "type": "read",
+      "l": "交付纪律与 check_prose / editor 两道门检口径"
+    },
+    {
+      "s": "reviewer",
+      "t": "routing",
+      "type": "read",
+      "l": "检索核实先派 subagent；未点名走兜底行"
+    },
+    {
+      "s": "reviewer",
+      "t": "report",
+      "type": "read",
+      "l": "审文件、出修改单，不写正文"
+    },
+    {
+      "s": "reviewer",
+      "t": "ledger",
+      "type": "read",
+      "l": "开工先读项目 CURRENT_STATE.md 与 _reviewer_ledger.md"
+    },
+    {
+      "s": "reviewer",
+      "t": "skills",
+      "type": "read",
+      "l": "直接读 ~/.agents/skills/reviewer/SKILL.md（手动技能）"
+    },
+    {
+      "s": "writer",
+      "t": "skills",
+      "type": "read",
+      "l": "先读报告正文写法，再加载 heavens-door"
+    },
+    {
+      "s": "analyst",
+      "t": "qn_card",
+      "type": "read",
+      "l": "阶段二至六：清洗双签、数据视图中间节点、建模与交付"
+    },
+    {
+      "s": "analyst",
+      "t": "skills",
+      "type": "read",
+      "l": "按阶段取用 dataset-cleaner、hermit-purple、regression 等"
+    },
+    {
+      "s": "butler",
+      "t": "handoff",
+      "type": "write",
+      "l": "回写交接件：做完什么、留了什么、下一步与关键路径"
+    },
+    {
+      "s": "butler",
+      "t": "workbench",
+      "type": "write",
+      "l": "每次收尾更新工作台面板数据源"
+    },
+    {
+      "s": "butler",
+      "t": "todo",
+      "type": "write",
+      "l": "做完标完成附产物路径；写交接件后整行删"
+    },
+    {
+      "s": "reviewer",
+      "t": "ledger",
+      "type": "write",
+      "l": "审核记录、修改单与清洗双签「已确认」栏"
+    },
+    {
+      "s": "reviewer",
+      "t": "receipts",
+      "type": "write",
+      "l": "审核回执与修改单（只出修改单，不改稿）"
+    },
+    {
+      "s": "analyst",
+      "t": "receipts",
+      "type": "write",
+      "l": "分析回执、数据视图、读数清单（带样本量/分母/缺失数）"
+    },
+    {
+      "s": "executor",
+      "t": "receipts",
+      "type": "write",
+      "l": "文件清单、改动点、测试记录与未决项"
+    },
+    {
+      "s": "writer",
+      "t": "report",
+      "type": "write",
+      "l": "按节型扩写正文（不改判断、不补数据）"
+    },
+    {
+      "s": "writer",
+      "t": "receipts",
+      "type": "write",
+      "l": "三行读数回执与必写核对"
+    },
+    {
+      "s": "editor",
+      "t": "receipts",
+      "type": "write",
+      "l": "逐条列词，给行号与原因"
+    },
+    {
+      "s": "paisley",
+      "t": "receipts",
+      "type": "write",
+      "l": "P/E/R 回执、侧车与 task_fsm 状态推进"
+    },
+    {
+      "s": "gAg",
+      "t": "butler",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 交付纪律：present 卡片、红线闸、豁免三段式、对话回复不扫"
+    },
+    {
+      "s": "gAg",
+      "t": "reviewer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 交付纪律与门检口径（唯一源）"
+    },
+    {
+      "s": "wAg",
+      "t": "butler",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 管家默认范围、验收硬线由人签认"
+    },
+    {
+      "s": "cards",
+      "t": "butler",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 管家卡字段与规则：先问再动、最多两子代理、中间节点口径"
+    },
+    {
+      "s": "cards",
+      "t": "reviewer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 审核员卡：只出修改单、双签、两道门检"
+    },
+    {
+      "s": "cards",
+      "t": "analyst",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 分析卡：清洗双签、读数口径、中间节点数据视图"
+    },
+    {
+      "s": "cards",
+      "t": "writer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 写手卡：十栏派工单、数字照抄、三行读数回执"
+    },
+    {
+      "s": "cards",
+      "t": "editor",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 编辑卡：只列词给行号，不改稿"
+    },
+    {
+      "s": "cards",
+      "t": "executor",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 执行卡：只动点名文件、不碰凭据与 profile"
+    },
+    {
+      "s": "lines",
+      "t": "butler",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 工作线判定：qual / quant / skill-dev / desk-research"
+    },
+    {
+      "s": "routing",
+      "t": "butler",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 未点名继承父会话：provider、model、reasoning_effort 三样全不写"
+    },
+    {
+      "s": "routing",
+      "t": "reviewer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ subagent / subagent_deep 现行继承父会话；派前跑 list_subagent_models"
+    },
+    {
+      "s": "routing",
+      "t": "writer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 报告写手：随所属预设（writer 卡，high）"
+    },
+    {
+      "s": "routing",
+      "t": "editor",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 编辑小助理：随所属预设（standard 卡，low）"
+    },
+    {
+      "s": "routing",
+      "t": "paisley",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 外审：规划与审核 Neon；执行 Codex CLI，档位按 policy.py"
+    },
+    {
+      "s": "q_card",
+      "t": "reviewer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 定性阶段三复核、阶段四核对与报告人签字"
+    },
+    {
+      "s": "q_card",
+      "t": "writer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 定性阶段四报告：按节型扩写、echoes-act2、成稿门"
+    },
+    {
+      "s": "qn_card",
+      "t": "analyst",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 定量阶段二清洗双签、阶段三数据视图中间节点、阶段四建模"
+    },
+    {
+      "s": "qn_card",
+      "t": "reviewer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 定量清洗双签、模型取舍与报告签字"
+    },
+    {
+      "s": "qn_card",
+      "t": "writer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 定量阶段五报告：第三章起按节型扩写"
+    },
+    {
+      "s": "dr_card",
+      "t": "reviewer",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 桌面研究阶段三：项目级由审核员签入库清单"
+    },
+    {
+      "s": "dr_card",
+      "t": "executor",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 桌面研究阶段二：执行小助理跑外部检索"
+    },
+    {
+      "s": "sd_card",
+      "t": "butler",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 第 5 行分流门槛；超线先落规格、切新会话拆批"
+    },
+    {
+      "s": "sd_card",
+      "t": "paisley",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 走路线 A/B 时人工门与「同一门检连败两轮即停」服从本卡"
+    },
+    {
+      "s": "sd_card",
+      "t": "executor",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 阶段二施工：一批一个提交，遇四类情形停下请示"
+    },
+    {
+      "s": "routesjson",
+      "t": "paisley",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 运行硬闸：enabled_routes 唯一放行；B 禁用；emergency_stop=false"
+    },
+    {
+      "s": "sop",
+      "t": "paisley",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 槽位 P→E→R、冻结授权、必停（中间节点）、产物清单"
+    },
+    {
+      "s": "user",
+      "t": "paisley",
+      "type": "constrain",
+      "gate": true,
+      "l": "◆ 授权门：用户点名「走路径 A」= 一次性授权 P→E→R 各 1 轮"
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "line",
+      "name": "新增工作线",
+      "hint": "不新造第五档 scope",
+      "hooks": [
+        {
+          "k": "短码与 scope 映射",
+          "w": "_工作台\\说明\\工作线枚举_20261210.md",
+          "n": "四个短码之外先拍板是否立项；task_fsm 的 SCOPES 仍只认 dsh_eng / ur_proj，不新造第五档（L5、L25-34）。",
+          "t": [
+            "lines"
+          ]
+        },
+        {
+          "k": "初始化脚本分支",
+          "w": "_工作台\\脚本\\init_project.ps1",
+          "n": "加 -Line 分支与两层铺法；保持退出码 2/3/4、不覆盖已有文件、连跑两次结果一样（工作线枚举 L13、L19-21）。",
+          "t": [
+            "lines"
+          ]
+        },
+        {
+          "k": "新工序卡与索引",
+          "w": "_工作台\\说明\\工序卡_<新线>_<日期>.md",
+          "n": "每张不超过 25 行，每站只写前提、产出、中间节点；用 build_docs_index.mjs --new 进 _INDEX.md。",
+          "t": [
+            "lines",
+            "sd_card",
+            "index"
+          ]
+        },
+        {
+          "k": "管家判定与工作链条",
+          "w": "小助理卡.md L23 · 根 AGENTS.md 工作链条 L65-73",
+          "n": "管家按项目根首行短码切卡；工作链条与索引节各补一行；项目 AGENTS.md 首行写法见工作线枚举 L9。",
+          "t": [
+            "butler",
+            "wAg",
+            "cards"
+          ]
+        },
+        {
+          "k": "新建项目与派工",
+          "w": "init_project.ps1 · 模型路由表.md · 佩斯利操作单",
+          "n": "建目录只跑脚本再回填；派工回执按模型路由表兜底口径；走受控路线只能映射现有两档 scope。",
+          "t": [
+            "routing",
+            "paisley",
+            "dispatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "name": "新增技能 / 工具",
+      "hint": "技能正文不重复进工序卡",
+      "hooks": [
+        {
+          "k": "技能文件与手动技能登记",
+          "w": "~/.agents/skills/<名字>/SKILL.md · 全局 AGENTS.md 手动技能表",
+          "n": "手动技能标 disable-model-invocation；用户以文本点名时直接读 SKILL.md，不调 skill 工具。",
+          "t": [
+            "skills",
+            "gAg"
+          ]
+        },
+        {
+          "k": "小助理卡「工具」字段",
+          "w": "小助理卡.md 对应卡 - 工具：…",
+          "n": "工具用顿号分隔；若改动解析规则，同步工作台插件解析器（刷新界面即见，不用重启）。",
+          "t": [
+            "cards",
+            "workbench"
+          ]
+        },
+        {
+          "k": "工序卡落点",
+          "w": "四张工序卡各阶段「产出」句",
+          "n": "写进对应阶段的产出句，不新增行、不重复技能正文；改阶段完成条件要用户拍板。",
+          "t": [
+            "q_card",
+            "qn_card",
+            "sd_card",
+            "dr_card"
+          ]
+        },
+        {
+          "k": "工作链条与索引",
+          "w": "根 AGENTS.md 工作链条 L65-73、索引节 L32-49；_工作台\\说明\\_INDEX.md",
+          "n": "高频路由进根 AGENTS.md；全量进 _INDEX.md（禁手改，用 build_docs_index.mjs --new）。",
+          "t": [
+            "wAg",
+            "index"
+          ]
+        },
+        {
+          "k": "强制载体登记",
+          "w": "机制说明_20261210.md L49-61",
+          "n": "若新工具带来门禁或脚本，在「规则、唯一源与强制载体」表登记；动 cordis.patch.yml、凭据或 base.tsv 即使未超三文件也按技能工程卡第 5 行超线办。",
+          "t": [
+            "mech",
+            "sd_card",
+            "gAg"
+          ]
+        },
+        {
+          "k": "预设与路由",
+          "w": "writer-preset / reviewer-preset / analyst-preset · 模型路由表.md",
+          "n": "换工具或换模型时同步预设注册与路由表「标记与默认」行；预设改动要重启才换。",
+          "t": [
+            "routing",
+            "dispatch",
+            "skills"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "name": "新增小助理或附属",
+      "hint": "附属由链路行推出",
+      "hooks": [
+        {
+          "k": "卡片或附属字段",
+          "w": "小助理卡.md：## 小助理 新 ### 卡，或 ## 附属 字段",
+          "n": "字段：代号、预设、角色、模式、派谁、由谁派、边界、工具、来源、规则（规则可多行按顺序累积）；细则文件未写目录的都在 _工作台\\说明\\。",
+          "t": [
+            "cards"
+          ]
+        },
+        {
+          "k": "链路行",
+          "w": "小助理卡.md ## 链路",
+          "n": "写「上级 → 下级：说明」一行；页面从链路每行推出附属清单，不另建列表；卡面代号与简称读法见 工序卡与小助理卡的代号与说法_20261210.md。",
+          "t": [
+            "cards",
+            "wAg"
+          ]
+        },
+        {
+          "k": "预设注册",
+          "w": "profile cordis.patch.yml · 对应预设包",
+          "n": "写进插件与预设配置属于超线事项：改前备份、实跑验证、留改动记录；预设改动要重启才换。",
+          "t": [
+            "dispatch",
+            "sd_card"
+          ]
+        },
+        {
+          "k": "路由表加一行",
+          "w": "模型路由表.md「标记与默认」表",
+          "n": "标「人工固定」或「默认」，写旧默认模型与档位与变更备注；显式选路时 provider 与 model 同写。",
+          "t": [
+            "routing"
+          ]
+        },
+        {
+          "k": "工序卡签字点",
+          "w": "四张工序卡对应阶段",
+          "n": "谁派谁、在哪个阶段产出、中间节点由谁确认或签字，要写进对应阶段的前提与产出句。",
+          "t": [
+            "q_card",
+            "qn_card",
+            "sd_card",
+            "dr_card"
+          ]
+        },
+        {
+          "k": "面板与默认范围",
+          "w": "C:\\Agent\\_tools\\workbench-panel · 根 AGENTS.md 默认范围 L51-63",
+          "n": "小助理页卡面与附属清单读小助理卡.md；改页面要重启应用；新角色跨线或改边界时同步根 AGENTS.md 与全局派活口径。",
+          "t": [
+            "workbench",
+            "wAg",
+            "gAg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "name": "新增外部受控路线",
+      "hint": "enabled_routes 是唯一放行开关",
+      "hooks": [
+        {
+          "k": "运行开关 routes.json",
+          "w": "_工作台\\脚本\\paisley\\routes.json",
+          "n": "新路线先列入 enabled_routes；task_overrides 只能选已启用路线、不得绕过；切换 default_route 须拍板并留记录（L2-9）。",
+          "t": [
+            "routesjson"
+          ]
+        },
+        {
+          "k": "槽位与档位定义 policy.py",
+          "w": "_工作台\\脚本\\paisley\\policy.py",
+          "n": "槽位、模型、档位定义的唯一版本化源；生产显式 --reasoning 与策略不一致时启动前退 2，仅隔离探针可用覆盖。",
+          "t": [
+            "routesjson",
+            "paisley"
+          ]
+        },
+        {
+          "k": "脚本启动前硬闸",
+          "w": "antigravity_review.py · codex_worker.py · b_execute.py",
+          "n": "check_route_guard：routes.json 缺失/不合法、emergency_stop=true、--route 不在 enabled_routes 均退 2 且 0 次外部调用；直接敲底层 CLI 仍靠操作单与人工门兜底。",
+          "t": [
+            "paisley",
+            "sop"
+          ]
+        },
+        {
+          "k": "操作单",
+          "w": "_工作台\\说明\\佩斯利公园_受控路线操作单.md",
+          "n": "补槽位步骤、冻结授权、产物清单与两级必停（中间节点）协议；同步 佩斯利公园_路由与恢复.md。",
+          "t": [
+            "sop",
+            "paisley"
+          ]
+        },
+        {
+          "k": "状态机与证据侧车",
+          "w": "task_fsm.py · paisley/evidence.py · adapters",
+          "n": "scope 只映射现有两档；侧车 validate() 无错；授权件改 1 字节即拒收退 5；同错连败第 2 次退 6 硬停。",
+          "t": [
+            "paisley",
+            "lines",
+            "sop"
+          ]
+        },
+        {
+          "k": "路由表与授权门",
+          "w": "模型路由表.md 外审两行 L58-59 · 操作单 L23",
+          "n": "外审规划/审核与外审执行各一行，档位按 policy.py；授权粒度写清用户点名或开工签字授权的范围；工序卡技能工程人工门与连败两轮仍服从。",
+          "t": [
+            "routing",
+            "user",
+            "sd_card"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "name": "新增工作台页面功能",
+      "hint": "改页面与插件注册要重启才生效",
+      "hooks": [
+        {
+          "k": "插件源",
+          "w": "C:\\Agent\\_tools\\workbench-panel",
+          "n": "页面与接口都在插件源；改前备份 .bak-日期-标签，改后实跑验证、留改动记录；按技能工程卡第 5 行判断直做或超线。",
+          "t": [
+            "workbench",
+            "sd_card"
+          ]
+        },
+        {
+          "k": "数据源解析约定",
+          "w": "_工作台\\说明\\小助理卡.md L3-5 · 工作台.md",
+          "n": "小助理卡解析规则（### 卡、- 键：值、规则累积、工具顿号分隔、## 链路推附属）；改格式先同步解析器与说明，刷新界面即见。",
+          "t": [
+            "cards",
+            "workbench"
+          ]
+        },
+        {
+          "k": "插件注册与配置",
+          "w": "profile cordis.patch.yml",
+          "n": "动 cordis.patch.yml、凭据或 base.tsv，即使只改一个文件也要先备份、再实跑验证、留下改动记录；手改配置按超线办。",
+          "t": [
+            "dispatch",
+            "sd_card"
+          ]
+        },
+        {
+          "k": "生效与验收",
+          "w": "重启应用 · 比进程启动时间与插件文件 mtime",
+          "n": "改工作台页面与插件注册要重启应用才生效，刷新页面不算；判断插件有没有真上去比应用进程启动时间与插件文件 mtime，界面脚注版本号分不出来。",
+          "t": [
+            "workbench"
+          ]
+        },
+        {
+          "k": "入口与索引",
+          "w": "根 AGENTS.md「工作台」L91-105 与索引节 · _工作台\\说明\\_INDEX.md",
+          "n": "新说明写 4 必填 frontmatter 并跑 build_docs_index.mjs；根目录禁建游离目录。",
+          "t": [
+            "wAg",
+            "index",
+            "mech"
+          ]
+        },
+        {
+          "k": "徽章与交付门卫",
+          "w": "宿主 /workbench/session-model · present 红线闸",
+          "n": "会话模型徽章读宿主 /workbench/session-model，不是小助理卡字段，读不到写「未知」；落盘 .md 交付件经 present 前过红线闸（_工作台 协作件免文风检查）。",
+          "t": [
+            "cards",
+            "gAg"
+          ]
+        }
+      ]
+    }
+  ],
+  "short": {
+    "user>butler>delegate": "直接开会话",
+    "user>reviewer>delegate": "直接开会话",
+    "user>analyst>delegate": "直接开会话",
+    "butler>executor>delegate": "subagent 委派",
+    "reviewer>executor>delegate": "subagent 委派",
+    "reviewer>writer>delegate": "writer 工具",
+    "reviewer>editor>delegate": "editor 工具",
+    "reviewer>analyst>delegate": "派工单交接",
+    "analyst>reviewer>delegate": "回执与读数交接",
+    "butler>paisley>paisley": "受控调用（P→E→R）",
+    "butler>handoff>read": "读交接件",
+    "butler>workbench>read": "读工作台",
+    "butler>wAg>read": "读工作区规则",
+    "butler>gAg>read": "读全局规则",
+    "butler>lines>read": "判工作线",
+    "butler>sd_card>read": "查分流门槛",
+    "butler>routing>read": "查模型路由",
+    "butler>index>read": "取说明索引",
+    "butler>mech>read": "查规则唯一源",
+    "butler>todo>read": "读 TODO",
+    "reviewer>gAg>read": "读交付纪律",
+    "reviewer>routing>read": "查模型路由",
+    "reviewer>report>read": "审稿出修改单",
+    "reviewer>ledger>read": "读账本与状态",
+    "reviewer>skills>read": "读 reviewer 技能",
+    "writer>skills>read": "读写作规范",
+    "analyst>qn_card>read": "取定量工序卡",
+    "analyst>skills>read": "取分析技能",
+    "butler>handoff>write": "回写交接件",
+    "butler>workbench>write": "更新工作台",
+    "butler>todo>write": "回写待办表",
+    "reviewer>ledger>write": "写审核记录",
+    "reviewer>receipts>write": "出审核回执",
+    "analyst>receipts>write": "交读数清单",
+    "executor>receipts>write": "交执行回执",
+    "writer>report>write": "扩写报告正文",
+    "writer>receipts>write": "交读数回执",
+    "editor>receipts>write": "交列词清单",
+    "paisley>receipts>write": "交 P/E/R 回执",
+    "gAg>butler>constrain": "交付纪律",
+    "gAg>reviewer>constrain": "交付纪律与门检",
+    "wAg>butler>constrain": "默认范围与硬线",
+    "cards>butler>constrain": "管家卡",
+    "cards>reviewer>constrain": "审核员卡",
+    "cards>analyst>constrain": "分析卡",
+    "cards>writer>constrain": "写手卡",
+    "cards>editor>constrain": "编辑卡",
+    "cards>executor>constrain": "执行卡",
+    "lines>butler>constrain": "工作线判定",
+    "routing>butler>constrain": "兜底路由",
+    "routing>reviewer>constrain": "子代理路由",
+    "routing>writer>constrain": "路由：随预设",
+    "routing>editor>constrain": "路由：随预设",
+    "routing>paisley>constrain": "外审槽位",
+    "q_card>reviewer>constrain": "定性复核与签字",
+    "q_card>writer>constrain": "定性阶段四",
+    "qn_card>analyst>constrain": "定量阶段二至四",
+    "qn_card>reviewer>constrain": "定量双签与签字",
+    "qn_card>writer>constrain": "定量阶段五",
+    "dr_card>reviewer>constrain": "签入库清单",
+    "dr_card>executor>constrain": "外部取证",
+    "sd_card>butler>constrain": "第 5 行分流门槛",
+    "sd_card>paisley>constrain": "人工门服从本卡",
+    "sd_card>executor>constrain": "阶段二施工",
+    "routesjson>paisley>constrain": "运行硬闸",
+    "sop>paisley>constrain": "槽位与中间节点",
+    "user>paisley>constrain": "授权门"
+  }
+}
