@@ -580,6 +580,125 @@ window.__ModuleLoader__.load({
       return pos;
     }
 
+    /** 与 B_PANEL_RECTS 同形状的矩形框：{ l, u, w, h, r, b, x, y }。 */
+    const bBoxOf = (l, u, w, h) => ({ l, u, w, h, r: l + w, b: u + h, x: l + w / 2, y: u + h / 2 });
+
+    /**
+     * 无布局实测时的确定性节点框回退（伪 DOM 测试桩用）：以 bNodePositions 的中心配估算宽高。
+     * 真实浏览器里由 measureBNodeBoxes 读 DOM 实测取代。
+     */
+    function bFallbackBoxes(skeleton, state) {
+      const centers = bNodePositions(skeleton, state);
+      const groupOf = groupIndex(skeleton);
+      const boxes = {};
+      for (const id of Object.keys(centers)) {
+        const c = centers[id];
+        let w = 96;
+        let h = 38;
+        if (id.indexOf('cluster:') === 0) {
+          const rect = B_PANEL_RECTS[id.slice('cluster:'.length)];
+          if (rect) { w = rect.w * 0.9; h = Math.min(rect.h - 56, 48); }
+        } else {
+          const rect = B_PANEL_RECTS[groupOf[id]];
+          if (rect) {
+            if (groupOf[id] === 'roles') w = (rect.w - 24 - 6 * 8) / 7;
+            else if (groupOf[id] === 'exec') w = (rect.w - 24 - 2 * 8) / 3;
+            else w = (rect.w - 24 - 8) / 2;
+          }
+        }
+        boxes[id] = bBoxOf(c.x - w / 2, c.y - h / 2, w, h);
+      }
+      return boxes;
+    }
+
+    /**
+     * 真实浏览器里实测 .inl-b-grid 内每个可见节点/集群按钮的框，换算到 1200×720 虚拟坐标系。
+     * 无布局（伪 DOM、未挂载、零尺寸）返回 null，由调用方回退 bFallbackBoxes。
+     */
+    function measureBNodeBoxes(gridEl) {
+      if (!gridEl || typeof gridEl.getBoundingClientRect !== 'function' || typeof gridEl.querySelectorAll !== 'function') return null;
+      const g = gridEl.getBoundingClientRect();
+      if (!g || !(g.width > 0) || !(g.height > 0)) return null;
+      const sx = B_VIRTUAL_W / g.width;
+      const sy = B_VIRTUAL_H / g.height;
+      const boxes = {};
+      let count = 0;
+      const nodes = gridEl.querySelectorAll('.inl-bn');
+      for (let i = 0; i < nodes.length; i += 1) {
+        const el = nodes[i];
+        const id = el && el.dataset ? el.dataset.node : null;
+        if (!id || typeof el.getBoundingClientRect !== 'function') continue;
+        const r = el.getBoundingClientRect();
+        if (!r || !(r.width > 0) || !(r.height > 0)) continue;
+        boxes[id] = bBoxOf((r.left - g.left) * sx, (r.top - g.top) * sy, r.width * sx, r.height * sy);
+        count += 1;
+      }
+      if (!count) return null;
+      const sig = Object.keys(boxes).sort().map((id) => {
+        const b = boxes[id];
+        return id + ':' + [b.l, b.u, b.w, b.h].map((v) => v.toFixed(2)).join(',');
+      }).join('|') + '@' + g.width.toFixed(1) + 'x' + g.height.toFixed(1);
+      return { boxes, sig };
+    }
+
+    /**
+     * B 视图一跳预览走线（移植 v7 bindNeighbors）：每个方向一条，按节点框把线从节点外缘引出，
+     * 沿角色行下方 bus、执行行上方 base、中列之间 lane 与面板外侧走道绕行，不穿过节点框与文字。
+     * 返回 [{ key, s, t, other, out, count, type, points, gate }]。
+     * boxes 缺省用 bFallbackBoxes；真实浏览器由实测框传入。
+     */
+    function bHopRoutes(skeleton, state, preview, boxes) {
+      if (!preview || !Array.isArray(preview.directions) || !preview.directions.length) return [];
+      const rect = B_PANEL_RECTS;
+      const groupOf = groupIndex(skeleton);
+      const box = boxes || bFallbackBoxes(skeleton, state);
+      const group = (id) => (String(id).indexOf('cluster:') === 0 ? String(id).slice('cluster:'.length) : groupOf[id]);
+      const a = box[preview.id];
+      if (!a) return [];
+      const g = group(preview.id);
+      const R = rect.roles;
+      const E = rect.exec;
+      const hi = R.b;
+      const lo = E.u;
+      const north = Math.min(rect.govern.u, rect.cards.u, rect.product.u);
+      const south = Math.max(rect.govern.b, rect.cards.b, rect.product.b);
+      const bus = (hi + north) / 2;
+      const base = (lo + south) / 2;
+      const lane = (rect.cards.r + rect.product.l) / 2;
+      function arm(r, k, y, off) {
+        if (k === 'roles') return [[r.x + off, r.b + 2], [r.x + off, y]];
+        if (k === 'exec') return [[r.x + off, r.u - 2], [r.x + off, y]];
+        const side = r.x < rect[k].x ? -1 : 1;
+        const x = side < 0 ? rect[k].l - 7 : rect[k].r + 7;
+        return [[side < 0 ? r.l - 2 : r.r + 2, r.y + off], [x + off, r.y + off], [x + off, y]];
+      }
+      const routes = [];
+      preview.directions.forEach((dir, idx) => {
+        const b = box[dir.other];
+        if (!b) return;
+        const k = group(dir.other);
+        if (!g || !k || !rect[k]) return;
+        const out = dir.out;
+        const off = out ? -4 : 4;
+        const internal = g === k;
+        const crossExec = g === 'exec' || k === 'exec';
+        const long = crossExec && (g === 'roles' || k === 'roles');
+        const y = internal
+          ? hi + 10 + (Math.abs(a.x - b.x) > R.w * 0.32 ? 12 : 0)
+          : crossExec ? base : bus;
+        const points = arm(a, g, (long && g === 'roles' ? bus : y) + off, off);
+        if (long) points.push([lane + off, (g === 'roles' ? bus : base) + off], [lane + off, (k === 'roles' ? bus : base) + off]);
+        points.push(...arm(b, k, (long && k === 'roles' ? bus : y) + off, off).reverse());
+        if (!out) points.reverse();
+        const gate = dir.type === 'constrain' && long ? { x: lane + off, y: (bus + base) / 2 } : null;
+        routes.push({
+          key: 'hop-' + idx, s: out ? preview.id : dir.other, t: out ? dir.other : preview.id,
+          other: dir.other, out, count: dir.count, type: dir.type, points, gate,
+        });
+      });
+      return routes;
+    }
+
     /** C 角色网节点：groups.roles.ids + paisley（8 个）。 */
     const cRolesList = (skeleton) => skeleton.groups.roles.ids.concat(['paisley']);
 
@@ -1577,7 +1696,9 @@ window.__ModuleLoader__.load({
       const dialogRef = useRef(null);
       const nbScrollRef = useRef(null);
       const nbInnerRef = useRef(null);
+      const bGridRef = useRef(null);
       const [flowInfo, setFlowInfo] = useState(null);
+      const [bBoxes, setBBoxes] = useState(null);
 
       useEffect(() => {
         let active = true;
@@ -1652,6 +1773,24 @@ window.__ModuleLoader__.load({
         setState((prev) => consumeRevealInner(prev));
         return undefined;
       }, [state.revealInner, state.variant, state.mode, state.expanded, state.node]);
+
+      // B 协作网络：每次提交后实测 .inl-bn 按钮的相对框（换到虚拟坐标系），供一跳预览按 v7 走线。
+      // 伪 DOM 无布局尺寸时 bGridRef.current 为空，安全跳过，渲染层回退 bFallbackBoxes。
+      useLayoutEffect(() => {
+        const gridEl = bGridRef.current;
+        if (!gridEl || state.variant !== 'B' || state.mode === 'focus' || state.mode === 'sub') return undefined;
+        const measure = () => {
+          const next = measureBNodeBoxes(bGridRef.current);
+          if (!next) return;
+          setBBoxes((prev) => (prev && prev.sig === next.sig ? prev : next));
+        };
+        measure();
+        if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+          window.addEventListener('resize', measure);
+          return () => window.removeEventListener('resize', measure);
+        }
+        return undefined;
+      });
 
       const retry = () => {
         setLoad({ status: 'loading', data: null, error: null });
@@ -2359,17 +2498,19 @@ window.__ModuleLoader__.load({
 
         const localEls = [];
         if (preview && preview.directions.length) {
-          const positions = bNodePositions(skeleton, state);
-          const srcPos = positions[preview.id];
-          preview.directions.forEach((dir, idx) => {
-            const op = positions[dir.other];
-            if (!srcPos || !op) return;
-            const pts = [[srcPos.x, srcPos.y], [op.x, srcPos.y], [op.x, op.y]];
-            const paths = networkPathElements(pts, dir.type, 'hop-' + idx + '-');
+          const boxes = bBoxes && bBoxes.boxes ? bBoxes.boxes : bFallbackBoxes(skeleton, state);
+          bHopRoutes(skeleton, state, preview, boxes).forEach((route) => {
+            const children = networkPathElements(route.points, route.type, route.key + '-');
+            if (route.gate) {
+              children.push(h('path', {
+                key: route.key + '-gate', className: 'inl-gate', d: diamondPath(route.gate.x, route.gate.y),
+                stroke: '#6b5bd2', fill: '#ffffff', strokeWidth: 1.6,
+              }));
+            }
             localEls.push(h('g', {
-              key: 'hop-' + idx, className: 'inl-hop',
-              'data-s': dir.out ? preview.id : dir.other, 'data-t': dir.out ? dir.other : preview.id, 'data-count': dir.count,
-            }, paths));
+              key: route.key, className: 'inl-hop',
+              'data-s': route.s, 'data-t': route.t, 'data-count': route.count,
+            }, children));
           });
         }
 
@@ -2456,6 +2597,7 @@ window.__ModuleLoader__.load({
         return h('div', { className: 'inl-b-scroll' },
           h('div', { className: 'inl-b-wrap' },
             h('div', {
+              ref: bGridRef,
               className: 'inl-b-grid' + (preview ? ' inl-inspect' : ''),
               'data-visible-nodes': vg.nodes.length, 'data-visible-edges': vg.edges.length,
               'data-flows': fl.rows.length, 'data-clusters': Object.keys(state.collapsed || {}).length,
@@ -2692,7 +2834,7 @@ window.__ModuleLoader__.load({
         openLoops, closeLoops, enterLayer, selectNode, boardDrill, toggleExpanded, cancelSelection, handleCrumb,
         counts, cycles, scc, linkage, visibleGraph, flowData, filteredEdgeCount, visibleLabel,
         clusterNeighbors, clusterNeighborCount, boardCounts, loopsAt, roleCycles, pairsBy,
-        bPreview, bNodePositions, B_PANEL_RECTS, boardStackPlan, consumeRevealInner, scrollInnerIntoView, breadcrumbItems,
+        bPreview, bNodePositions, bFallbackBoxes, measureBNodeBoxes, bHopRoutes, B_PANEL_RECTS, boardStackPlan, consumeRevealInner, scrollInnerIntoView, breadcrumbItems,
         cRolesList, cEdges, cEmphasis, cLayout,
         roadmapTargets, setRoadmapAddition, setRoadmapHook, toggleRoadmapHook, enterRoadmap, exitRoadmap, toggleRoadmap,
         productText, nodeTip, shortOf, tipOf, isLiveReady, liveReasonText,
